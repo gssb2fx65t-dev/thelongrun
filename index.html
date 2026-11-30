@@ -1066,7 +1066,21 @@ function strideN(idx,dk){
 // move the 8 to week 44, whose Thursday is only 4 miles. Hills hold through December and progress
 // in January.
 // The old HILL_START/HILL_END range is replaced by an explicit map — alternation is not a range.
-var HILL_WEEKS={40:6,43:6};                       // idx 40 => wk 41 · idx 43 => wk 44
+//
+// ── ⛔ HILLS REMOVED, change #31, Nov 30 2026. MOVED TO MARCH, not cut. ──
+// Rationale in STATE.md "THE WINTER BLOCK (Dec – Feb)". Two reasons, in order of weight:
+//   1. SCHEDULING. The slot put the only explosive session of the week in NEW HAMPSHIRE, in
+//      DECEMBER, in the DARK, on the worst footing of the year. It was placed before the
+//      Marblehead/NH split resumed (Chris, Nov 30) and nobody re-checked it against the geography.
+//   2. Hills are the SAFEST way to introduce intensity — shorter stride, lower impact forces,
+//      self-limiting pace, muscle loaded more than tendon. That makes them the ON-RAMP to spring
+//      speed, not something to do three months ahead of it.
+// ⚠️ This is NOT a redundancy argument. "NH terrain already does hills" was HALF WRONG and is
+// corrected in STATE.md: the terrain supplies climbing VOLUME (~100 ft/mi, 4 days a week) and does
+// NOT supply climbing INTENSITY. Chris is hill-experienced at low intensity, hill-intensity-naive.
+// hillN() is left intact on purpose — with an empty map it returns 0 everywhere and the hills
+// branch of buildTagRow never fires. To restore in March, repopulate the map. No logic change.
+var HILL_WEEKS={};                                // was {40:6,43:6} — wks 41 and 44
 function hillN(idx,dk){
   if(dk!=='thu')return 0;
   var n=HILL_WEEKS[idx]; if(!n)return 0;
@@ -1086,7 +1100,44 @@ function hillN(idx,dk){
 // Week 40 opens at 2 rather than 3 because LOWER_HEAVY debuts that same Tuesday — front-rack squats
 // 4×6–8 is a new movement and first-time soreness peaks 24–48 h later. Week 40 is the ONLY week in
 // the block whose Wed and Thu are both easy, which is why the strength debut stays there.
-var PUSH_WEEKS={39:{warm:2,push:2,cool:4},41:{warm:2,push:3,cool:3}};
+//
+// ── ⭐ MADE WEEKLY, change #31, Nov 30 2026 ──
+// ⛔ A RENAME Push → Threshold was built and REVERTED the same hour (EFFORTS.md). Chris:
+// "Let's reverse all of the changes to the name. Push is fine for now." The physiology stands —
+// this band is almost certainly LT2, the ~60-minute pace — but the LABEL stays Push. Revisit after
+// the January readout. Code identifiers were never renamed (internal, unread), which is what made
+// the revert cheap: no logic was touched.
+//
+// ⛔⛔ NO PACE IS DEFINED, AND THE CARD NO LONGER PRINTS ONE. Chris, Nov 30: "I don't think after
+// one quality run (in the middle of a 16 miler) and no visible HR data that any scale paces are
+// defined at this point." The single 9:24 observation was run FATIGUED — from mile 11 of a 16 —
+// which biases it SLOW, so prescribing it would prescribe something EASIER than threshold.
+// The card prints RPE. The pace is the OUTPUT of the session, never a target, and the Monday
+// pull must never report it as a miss (WEEKLY_PULL.md §3b — this is the withdrawn easy-day pace
+// target's failure mode, pre-empted rather than repeated).
+//
+// ⭐ FREQUENCY, NOT PROGRESSION — the winter rule (STATE.md). Twelve small sessions beat a
+// progression that reaches 2×20 and gets abandoned in January. The session shape does NOT change
+// week to week, and that is the point.
+//
+// ⛔ A ROTATING FORMAT FIELD WAS DRAFTED AND DROPPED, Nov 30 — measurement killed it. The plan
+// alternated 'cont' (one continuous block) with 'brk' (4 × ½ mi, 2 min float) and printed it on
+// the card. '2 · 4 × ½ mi · 4' measures 114px and CLIPS both rest-slot variants at 320px.
+// The replacement is better than the thing it replaces: the broken version is a BAD-DAY OPTION
+// Chris chooses AT THE DOOR, not a week the calendar picks for him. Same pace, same total, feels
+// far easier — it exists to keep the chain unbroken in January. Documented in STATE.md and
+// deliberately NOT on the card: the app is a schedule, not a manual, which is the same reason
+// '6 × 20s strides' is printed without explanation.
+//
+// ⚠️ 0-BASED idx. 39 => wk40 · 40 => wk41 · 41 => wk42 · 42 => wk43 · 43 => wk44.
+// wk43 (idx 42) is ABSENT BY DESIGN — pushBlock()'s deload guard returns null on recovery weeks
+// anyway. 3 on, 1 off, which still gives ~10 sessions across the block.
+var PUSH_WEEKS={
+  39:{warm:2,push:2,cool:4},   // wk40 Nov 30 — debut, and the first H10 run
+  40:{warm:2,push:2,cool:4},   // wk41 Dec 7
+  41:{warm:2,push:3,cool:3},   // wk42 Dec 14
+  43:{warm:2,push:2,cool:2}    // wk44 Dec 28 — Tue is 6, not 8
+};
 function pushBlock(idx,dk){
   if(dk!=='tue')return null;
   var p=strPhase(idx); if(p&&p.deload)return null; // recovery weeks get no quality work
@@ -1114,6 +1165,12 @@ function buildTagRow(idx,dk,dist){
   if(dist==='RACE')return '';
   var t='',h=hillN(idx,dk),s=strideN(idx,dk),pb=pushBlock(idx,dk);
   if(h)t+='<span class="tag hills">'+h+' × 45s hills</span>';
+  // ⛔ change #31, CORRECTED THE SAME HOUR. A draft stripped 'push' off this tag to buy width for
+  // a 'threshold' rename, leaving '2 · 2 · 4'. Chris, immediately: "2x2x4 doesn't tell me what to
+  // run when." ⭐ THE WORD ON THE MIDDLE NUMBER IS THE ENTIRE POINT OF THE TAG — warm · WORK · cool
+  // is unreadable without it, because three bare numbers never say which one is the session.
+  // The rename was reverted (EFFORTS.md). 'push' is four characters and costs nothing.
+  // LESSON: a width measurement is a constraint, not a goal. Do not spend meaning to satisfy it.
   if(pb)t+='<span class="tag push">'+pb.warm+' · '+pb.push+' push · '+pb.cool+'</span>';
   if(s)t+='<span class="tag strides">'+s+' × 20s strides</span>';
   if(h){t+='<span class="tag effort hard">5K effort</span>';}
@@ -1123,7 +1180,13 @@ function buildTagRow(idx,dk,dist){
   // available row — zero margin on a number that may itself be wrong. The pace is the executable
   // instruction; the RPE band lives in EFFORTS.md and is logged AFTER the run, not read off the
   // card during it. If this is ever re-measured with the real font loaded, it can grow back.
-  else if(pb){t+='<span class="tag effort pace">9:15–9:30</span>';}
+  // ⛔ change #31 — WAS '9:15–9:30'. The card no longer prints a PACE, because no pace is
+  // defined (Chris, Nov 30) and the single observation behind it was run FATIGUED — from mile 11
+  // of a 16 — which biases it slow. Printing it would prescribe something easier than threshold
+  // and would rebuild the withdrawn easy-day target's failure mode in a new unit.
+  // ⭐ 'RPE 6–7' is 60px against the outgoing '9:15–9:30' at 72px, so the row is NARROWER than
+  // what shipped before even with 'push' restored to the tag beside it. Measured, not assumed.
+  else if(pb){t+='<span class="tag effort pace">RPE 6–7</span>';}
   else{var e=effortText(idx);if(e)t+='<span class="tag effort">'+e+'</span>';}
   return t?'<div class="tag-row">'+t+'</div>':'';
 }
