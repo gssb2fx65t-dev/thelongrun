@@ -742,7 +742,16 @@ var TUE_FULL={title:'Lower',mins:54,ex:[
 // the Marblehead basement, so nothing here may require a machine, cable or barbell. That is why
 // the hip thrust below is SINGLE-LEG: one 30 lb DB on two legs is not a stimulus; on one leg it is.
 // \u26a0\ufe0f lowerUniFor() slices ex[0] as the box jump. BOX JUMP STAYS AT INDEX 0.
-var LOWER_UNI={title:'Lower \u00b7 unilateral',mins:55,ex:[
+// ⭐ TITLE: 'Lower B' — change #33b, Nov 30. Chris: "the labels still refer to heavy and
+// unilateral. Shouldn't we be consistent with upper and call them Lower A and Lower B?" Yes,
+// and for a sharper reason than consistency: 'heavy' vs 'unilateral' names the OLD organizing
+// principle (movement type). #33 re-split these days by RELIABILITY — A = no-skip, B =
+// supplemental — which is what A/B already encodes for upper. The descriptive labels now
+// describe a distinction that is no longer the point.
+// Code identifiers stay LOWER_UNI / LOWER_HEAVY deliberately: still accurate, still internal,
+// and renaming lowerUniFor() would touch working logic for zero user benefit. Same call as
+// PUSH_WEEKS in #31.
+var LOWER_UNI={title:'Lower B',mins:55,ex:[
   {id:'box',n:'Box jump (step down)',s:'3 \u00d7 5',bw:1},
   {id:'slrdl',n:'Single-leg RDL',s:'3 \u00d7 8/leg'},
   {id:'latlunge',n:'Lateral lunge',sub:'Goblet \u2014 one DB at the chest \u00b7 the only frontal-plane work',s:'3 \u00d7 8/leg'},
@@ -761,7 +770,7 @@ function lowerUniFor(idx){
 // unilateral strength, every stride being one-legged \u2014 now lives where it will actually happen.
 // mins 50 \u2192 62. Three movements are per-leg, which is where the time goes.
 // \u26a0\ufe0f 62 min after a morning run is a real cost and was flagged to Chris as the live question.
-var LOWER_HEAVY={title:'Lower \u00b7 heavy',mins:62,ex:[
+var LOWER_HEAVY={title:'Lower A',mins:62,ex:[
   {id:'frsquat',n:'DB front-rack squat',s:'4 \u00d7 6\u20138'},
   {id:'rdl',n:'Romanian deadlift',s:'4 \u00d7 8\u201310'},
   {id:'bulgarian',n:'Bulgarian split squat',s:'3 \u00d7 8/leg'},
