@@ -524,7 +524,7 @@ var WEEKS=[
   {n:43,date:"Dec 21",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
   {n:44,date:"Dec 28",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
   {n:45,date:"Jan 4",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
-  {n:46,date:"Jan 11",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:46,date:"Jan 11",type:"recover",label:"DELOAD",days:{mon:null,tue:5,wed:3,thu:4,fri:null,sat:9,sun:3},total:24},
   {n:47,date:"Jan 18",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
   {n:48,date:"Jan 25",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
   {n:49,date:"Feb 1",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
@@ -917,7 +917,38 @@ var STRENGTH_PHASES=[
  // STR_V2 returns LOWER_HEAVY / UPPER_A / LOWER_UNI / UPPER_B before the phase logic is reached,
  // so deload never applies to them. A V2 deload has never been specified. OPEN ITEM.
  {from:39,to:41,name:'Full',tue:TUE_FULL,deload:false},
- {from:42,to:51,name:'Full',tue:TUE_FULL,deload:false}
+ // \u2b50\u2b50 CHANGE #39, Dec 14 2026 \u2014 A DELOAD AT IDX 45 (WEEK 46, Jan 11). \u26d4 idx 45 IS week 46.
+ // THE CASE IS STRENGTH, NOT RUNNING. After #23's week-43 deload was removed on Dec 13, this table
+ // read Full from idx 39 straight through idx 51 \u2014 THIRTEEN consecutive full-load strength weeks,
+ // weeks 40 to 52. The last deload was week 39 (Nov 23). Two things made that untenable, both from
+ // changes made inside the last eight days:
+ //   \u00b7 #34 put the squat and RDL on a BARBELL on Dec 6, progressing load weekly from a low base.
+ //     Progressive barbell loading with no planned backoff stalls or tweaks; the deload is what lets
+ //     the next block start from a higher floor instead of the same one.
+ //   \u00b7 #37 took the single-leg calf raise heavy (3 \u00d7 8\u201310, 3s lowering) on the side Chris ruptured
+ //     in 2021, which had never done single-leg work before Dec 13. Newly loaded tissue, known
+ //     deficit \u2014 the single thing in the programme most wanting a planned backoff.
+ // The RUNNING argument was always marginal: Chris and Claude both argued against a deload when the
+ // block was five weeks at 28, because 28 does recovery work on its own. The block is now SIX weeks
+ // at 32, which is 80% of peak. Different object, different answer.
+ // \u2b50 WEEK 46 CHOSEN over 45 or 47: it is the 4th week of the block, so the sequence reads 43-44-45
+ // loaded \u00b7 46 down \u00b7 47-48 loaded. The holidays sit in 43-44 and may take miles on their own, so an
+ // earlier deload risks THREE easy weeks running. And 47-48 leave two loaded weeks before Phase A
+ // opens Feb 1, so February is entered with momentum rather than off the back of a deload.
+ // \u26a0\ufe0f WEATHER DID NOT PICK THIS WEEK, and could not. Concord's daily normals (NWS 1991\u20132020) run
+ // 24\u00b0F Jan 1\u20134, 23\u00b0F Jan 5\u201310, then a FLAT 22\u00b0F every day from Jan 11 to Jan 31 \u2014 every 7-day
+ // window from the 11th to the 25th ties at 22.0. January is a plateau, not a trough. An earlier
+ // claim that "the week of Jan 11 is the worst stretch" was asserted, not looked up; it is the week
+ // the cold plateau BEGINS and is indistinguishable from every week after it.
+ // \u26a0\ufe0f THE FLAG IS WEEK-LEVEL, NOT SYSTEM-LEVEL, and that is accepted rather than worked around:
+ // it also zeroes strideN(), kills pushBlock(), and halves strength sets via deloadSets(). A 24-mile
+ // week with no strides and no push, mid-January, inside a six-week block, is a coherent recovery
+ // week. Decoupling strength from running would mean editing strideN and pushBlock \u2014 working logic,
+ // for a one-week benefit. `tue:TUE_VOLUME` is inert here (V2 short-circuits above idx 39); it
+ // matches the pattern of the other Deload rows.
+ {from:42,to:44,name:'Full',tue:TUE_FULL,deload:false},
+ {from:45,to:45,name:'Deload',tue:TUE_VOLUME,deload:true},
+ {from:46,to:51,name:'Full',tue:TUE_FULL,deload:false}
 ];
 var strDone={},strWeights={};
 function strPhase(idx){for(var i=0;i<STRENGTH_PHASES.length;i++){var p=STRENGTH_PHASES[i];if(idx>=p.from&&idx<=p.to)return p;}return null;}
@@ -1312,8 +1343,13 @@ function hillN(idx,dk){
 // '6 × 20s strides' is printed without explanation.
 //
 // ⚠️ 0-BASED idx. 39 => wk40 · 40 => wk41 · 41 => wk42 · 42 => wk43 · 43 => wk44.
-// wk43 (idx 42) is ABSENT BY DESIGN — pushBlock()'s deload guard returns null on recovery weeks
-// anyway. 3 on, 1 off, which still gives ~10 sessions across the block.
+// ⭐ CORRECTED Dec 14 2026 (change #39). This note used to read "wk43 (idx 42) is ABSENT BY DESIGN
+// — pushBlock()'s deload guard returns null on recovery weeks anyway. 3 on, 1 off." BOTH sentences
+// went stale on Dec 13: week 43 stopped being a recovery week when the WINTER HOLD opened a week
+// early, and it now carries a push block like every other hold week.
+// THE ABSENT WEEK IS NOW idx 45 (wk46), the #39 deload. Its entry is removed rather than left dead,
+// because pushBlock()'s guard returns null regardless and a live-looking entry that never fires is
+// the kind of thing that costs an hour later. Restore it if the deload ever moves.
 var PUSH_WEEKS={
   39:{warm:2,push:2,cool:4},   // wk40 Nov 30 — debut, and the first H10 run
   40:{warm:2,push:2,cool:4},   // wk41 Dec 7
@@ -1321,7 +1357,7 @@ var PUSH_WEEKS={
   42:{warm:2,push:2,cool:2},   // wk43 Dec 21 — WINTER HOLD opens; no longer a deload week
   43:{warm:2,push:2,cool:2},   // wk44 Dec 28
   44:{warm:2,push:2,cool:2},   // wk45 Jan 4
-  45:{warm:2,push:2,cool:2},   // wk46 Jan 11
+  // 45 (wk46 Jan 11) intentionally absent — #39 deload week
   46:{warm:2,push:2,cool:2},   // wk47 Jan 18
   47:{warm:2,push:2,cool:2}    // wk48 Jan 25 — hold ends; wk49 Phase A is still TBD
 };
