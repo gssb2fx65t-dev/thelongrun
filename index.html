@@ -520,13 +520,13 @@ var WEEKS=[
   // four-session strength week ever, and nothing in the record speaks to it.
   {n:40,date:"Nov 30",type:"build",label:"CONVERSION",days:{mon:null,tue:8,wed:5,thu:6,fri:null,sat:15,sun:4},total:38},
   {n:41,date:"Dec 7",type:"build",label:"CONVERSION",days:{mon:null,tue:8,wed:5,thu:6,fri:null,sat:15,sun:4},total:38},
-  {n:42,date:"Dec 14",type:"build",label:"CONVERSION",days:{mon:null,tue:8,wed:5,thu:6,fri:null,sat:15,sun:4},total:38},
-  {n:43,date:"Dec 21",type:"recover",label:"RECOVERY",days:{mon:null,tue:5,wed:4,thu:3,fri:null,sat:10,sun:2},total:24},
-  {n:44,date:"Dec 28",type:"maintain",label:"TROUGH OPENS",days:{mon:null,tue:6,wed:4,thu:4,fri:null,sat:11,sun:3},total:28},
-  {n:45,date:"Jan 4",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
-  {n:46,date:"Jan 11",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
-  {n:47,date:"Jan 18",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
-  {n:48,date:"Jan 25",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
+  {n:42,date:"Dec 14",type:"build",label:"CONVERSION",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:16,sun:4},total:36},
+  {n:43,date:"Dec 21",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:44,date:"Dec 28",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:45,date:"Jan 4",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:46,date:"Jan 11",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:47,date:"Jan 18",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
+  {n:48,date:"Jan 25",type:"maintain",label:"WINTER HOLD",days:{mon:null,tue:6,wed:4,thu:6,fri:null,sat:12,sun:4},total:32},
   {n:49,date:"Feb 1",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
   {n:50,date:"Feb 8",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
   {n:51,date:"Feb 15",type:"reset",label:"TBD",days:{mon:null,tue:null,wed:null,thu:null,fri:null,sat:null,sun:null},total:0},
@@ -738,10 +738,19 @@ var TUE_FULL={title:'Lower',mins:54,ex:[
 // A skipped Sunday now costs plyo, the unilateral hinge, the frontal plane and one gastroc set.
 // It no longer costs EVERY unilateral exposure in the week.
 //
-// \u26a0\ufe0f EVERY SUNDAY MOVEMENT MUST RUN ON 2 \u00d7 30 lb DBs + A STEP + BODYWEIGHT. Sunday may land in
-// the Marblehead basement, so nothing here may require a machine, cable or barbell. That is why
-// the hip thrust below is SINGLE-LEG: one 30 lb DB on two legs is not a stimulus; on one leg it is.
-// \u26a0\ufe0f lowerUniFor() slices ex[0] as the box jump. BOX JUMP STAYS AT INDEX 0.
+// \u2b50 CHANGE #34, Dec 13 2026 \u2014 THE 2 \u00d7 30 lb CEILING IS LIFTED. This used to read "EVERY
+// SUNDAY MOVEMENT MUST RUN ON 2 \u00d7 30 lb DBs + A STEP + BODYWEIGHT ... nothing here may require a
+// machine, cable or barbell." Chris superseded that on Nov 30 (STATE.md): "a gym is ALWAYS available
+// on Sunday. DESIGN FOR THE GYM." The basement is an OPTION he holds, never a constraint imposed on
+// him. The dead comment outlived the correction by two weeks and was still shaping every exercise
+// below \u2014 it is why this entire session was dumbbell-only.
+// \u2b50 LOAD THESE FOR A GYM. Home substitution per movement, for the discretionary basement case:
+// hip thrust \u2192 2 \u00d7 30 across the hips, or single-leg bodyweight to failure \u00b7 calf raise \u2192 one
+// 30 lb DB \u00b7 SL RDL / lateral lunge / box jump / pogo \u2014 unchanged, already bodyweight or light.
+// \u26a0\ufe0f THE HIP THRUST IS WHAT THIS UNLOCKS. It stays single-leg, but 30 lb is a small fraction of
+// what glutes take; it is a properly loaded lift now rather than a DB-capped one.
+// \u26a0\ufe0f lowerUniFor() slices ex[0] as the box jump. BOX JUMP STAYS AT INDEX 0. The pogo sits at
+// ex[1] deliberately so hill weeks KEEP it \u2014 it costs a minute and hills do not replace it.
 // ⭐ TITLE: 'Lower B' — change #33b, Nov 30. Chris: "the labels still refer to heavy and
 // unilateral. Shouldn't we be consistent with upper and call them Lower A and Lower B?" Yes,
 // and for a sharper reason than consistency: 'heavy' vs 'unilateral' names the OLD organizing
@@ -751,30 +760,40 @@ var TUE_FULL={title:'Lower',mins:54,ex:[
 // Code identifiers stay LOWER_UNI / LOWER_HEAVY deliberately: still accurate, still internal,
 // and renaming lowerUniFor() would touch working logic for zero user benefit. Same call as
 // PUSH_WEEKS in #31.
-var LOWER_UNI={title:'Lower B',mins:55,ex:[
+var LOWER_UNI={title:'Lower B',mins:57,ex:[
   {id:'box',n:'Box jump (step down)',s:'3 \u00d7 5',bw:1},
+  {id:'pogo',n:'Single-leg pogo hops',sub:'Low amplitude \u00b7 fast off the floor \u00b7 trains the calf\u2013Achilles spring',s:'3 \u00d7 20\u201330s/leg',bw:1},
   {id:'slrdl',n:'Single-leg RDL',s:'3 \u00d7 8/leg'},
   {id:'latlunge',n:'Lateral lunge',sub:'Goblet \u2014 one DB at the chest \u00b7 the only frontal-plane work',s:'3 \u00d7 8/leg'},
-  {id:'slhipthrust',n:'Single-leg DB hip thrust',sub:'Shoulders on a bench \u00b7 DB on the working hip',s:'3 \u00d7 10/leg'},
-  {id:'calfsl',n:'Single-leg calf raise',sub:'Hold a DB \u2014 the week\u2019s only gastroc work',s:'3 \u00d7 15/leg'},
+  {id:'slhipthrust',n:'Single-leg hip thrust',sub:'Shoulders on a bench \u00b7 load on the working hip \u00b7 LOAD IT \u2014 see #34',s:'3 \u00d7 10/leg'},
+  {id:'calfsl',n:'Single-leg calf raise',sub:'WEAK SIDE FIRST, match the strong side to it \u00b7 track the GAP \u00b7 the week\u2019s only gastroc work',s:'3 \u00d7 15/leg'},
   {id:'core',n:'Core superset',sub:'Dead bug \u00b7 Side plank L/R \u00b7 Bird dog \u00b7 SL glute bridge L/R',s:'2 rounds<br>45s each',bw:1}]};
 // change #25 \u2014 hill weeks get LOWER_UNI without its first exercise (the box jump). ex[0] IS the
 // box jump; if that order ever changes this slice() must change with it.
 function lowerUniFor(idx){
   if(!hillN(idx,'thu'))return LOWER_UNI;
-  return {title:LOWER_UNI.title,mins:35,ex:LOWER_UNI.ex.slice(1)};
+  return {title:LOWER_UNI.title,mins:37,ex:LOWER_UNI.ex.slice(1)};
 }
 // \u2500\u2500 \u2b50 TUESDAY IS THE NO-SKIP DAY \u2014 change #33, Nov 30 2026. \u2500\u2500
 // Gains the BULGARIAN SPLIT SQUAT from Sunday. Tuesday is reliably available (Marblehead, gym,
 // evening, after the 8-mile morning run), so the most running-specific quality Chris trains \u2014
 // unilateral strength, every stride being one-legged \u2014 now lives where it will actually happen.
 // mins 50 \u2192 62. Three movements are per-leg, which is where the time goes.
-// \u26a0\ufe0f 62 min after a morning run is a real cost and was flagged to Chris as the live question.
-var LOWER_HEAVY={title:'Lower A',mins:62,ex:[
-  {id:'frsquat',n:'DB front-rack squat',s:'4 \u00d7 6\u20138'},
-  {id:'rdl',n:'Romanian deadlift',s:'4 \u00d7 8\u201310'},
+// \u26a0\ufe0f 62 min after a morning run was a real cost and was flagged to Chris as the live question.
+// \u2b50 CHANGE #34, Dec 13 2026 \u2014 ANSWERED. The squat and RDL go to a BARBELL and the hamstring
+// curl is REMOVED. Chris ran both lifts with a bar on Dec 6 with his son and is keeping them there.
+// A barbell front squat and a barbell RDL load the hip and spine axially in a way DB versions
+// cannot \u2014 a DB RDL is capped by grip long before the posterior chain is \u2014 and they progress
+// indefinitely, which a dumbbell rack does not. The barbell RDL also hits hamstrings far harder
+// than the DB version did, which made the machine curl redundant rather than merely secondary; it
+// was also the only machine-dependent movement in the week. mins 62 \u2192 56: the curl's ~8 min comes
+// off, partly offset by the warm-up sets and plate changes a barbell costs.
+// \u26a0\ufe0f 'frsquat' KEEPS ITS ID so logged history carries forward \u2014 but the Last column now mixes
+// DB weights with barbell weights. Treat any frsquat entry before Dec 2026 as a DB figure.
+var LOWER_HEAVY={title:'Lower A',mins:56,ex:[
+  {id:'frsquat',n:'Barbell front squat',s:'4 \u00d7 6\u20138'},
+  {id:'rdl',n:'Barbell Romanian deadlift',s:'4 \u00d7 8\u201310'},
   {id:'bulgarian',n:'Bulgarian split squat',s:'3 \u00d7 8/leg'},
-  {id:'hamcurl',n:'Machine hamstring curl',s:'3 \u00d7 10\u201312'},
   {id:'calfseat',n:'Seated calf raise',sub:'Soleus \u2014 knee bent',s:'3 \u00d7 15'},
   {id:'core',n:'Core superset',sub:'Dead bug \u00b7 Side plank L/R \u00b7 Bird dog \u00b7 SL glute bridge L/R',s:'2 rounds<br>45s each',bw:1}]};
 // \u2b50 FRIDAY. This is the object Friday actually renders (STR_V2.fri, from week 38) and therefore
@@ -841,8 +860,7 @@ var STRENGTH_PHASES=[
  // STR_V2 returns LOWER_HEAVY / UPPER_A / LOWER_UNI / UPPER_B before the phase logic is reached,
  // so deload never applies to them. A V2 deload has never been specified. OPEN ITEM.
  {from:39,to:41,name:'Full',tue:TUE_FULL,deload:false},
- {from:42,to:42,name:'Deload',tue:TUE_VOLUME,deload:true},
- {from:43,to:51,name:'Full',tue:TUE_FULL,deload:false}
+ {from:42,to:51,name:'Full',tue:TUE_FULL,deload:false}
 ];
 var strDone={},strWeights={};
 function strPhase(idx){for(var i=0;i<STRENGTH_PHASES.length;i++){var p=STRENGTH_PHASES[i];if(idx>=p.from&&idx<=p.to)return p;}return null;}
@@ -1240,8 +1258,13 @@ function hillN(idx,dk){
 var PUSH_WEEKS={
   39:{warm:2,push:2,cool:4},   // wk40 Nov 30 — debut, and the first H10 run
   40:{warm:2,push:2,cool:4},   // wk41 Dec 7
-  41:{warm:2,push:3,cool:3},   // wk42 Dec 14
-  43:{warm:2,push:2,cool:2}    // wk44 Dec 28 — Tue is 6, not 8
+  41:{warm:2,push:2,cool:2},   // wk42 Dec 14 — Tue cut 8 -> 6 (work + Lower A); push block held at 2
+  42:{warm:2,push:2,cool:2},   // wk43 Dec 21 — WINTER HOLD opens; no longer a deload week
+  43:{warm:2,push:2,cool:2},   // wk44 Dec 28
+  44:{warm:2,push:2,cool:2},   // wk45 Jan 4
+  45:{warm:2,push:2,cool:2},   // wk46 Jan 11
+  46:{warm:2,push:2,cool:2},   // wk47 Jan 18
+  47:{warm:2,push:2,cool:2}    // wk48 Jan 25 — hold ends; wk49 Phase A is still TBD
 };
 function pushBlock(idx,dk){
   if(dk!=='tue')return null;
