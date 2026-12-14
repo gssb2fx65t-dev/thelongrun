@@ -738,6 +738,14 @@ var TUE_FULL={title:'Lower',mins:54,ex:[
 // A skipped Sunday now costs plyo, the unilateral hinge, the frontal plane and one gastroc set.
 // It no longer costs EVERY unilateral exposure in the week.
 //
+// \u2b50 CHANGE #37, Dec 14 2026 \u2014 SINGLE-LEG CALF RAISE GOES HEAVY: 3 \u00d7 15 \u2192 3 \u00d7 8\u201310 with a
+// deliberate 3-second lowering phase. Chris found a marked left/right deficit the first time he ran
+// this movement, on the side he ruptured in early 2021 \u2014 which is the expected finding, not an
+// alarming one, since plantarflexion deficits commonly persist 5\u201310 years post-rupture.
+// \u2b50 WHY LOWER REPS: running already supplies enormous calf VOLUME \u2014 ~32 mi/wk at ~180 spm. Volume
+// was never the gap; LOAD was. And heavy slow resistance is the evidence-based protocol for Achilles
+// tendon adaptation, which is the tissue actually in question here.
+// \u26a0\ufe0f Ramp the load rather than jumping to it, and the WEAK side sets the dose for both.
 // \u2b50 CHANGE #34, Dec 13 2026 \u2014 THE 2 \u00d7 30 lb CEILING IS LIFTED. This used to read "EVERY
 // SUNDAY MOVEMENT MUST RUN ON 2 \u00d7 30 lb DBs + A STEP + BODYWEIGHT ... nothing here may require a
 // machine, cable or barbell." Chris superseded that on Nov 30 (STATE.md): "a gym is ALWAYS available
@@ -766,7 +774,7 @@ var LOWER_UNI={title:'Lower B',mins:57,ex:[
   {id:'slrdl',n:'Single-leg RDL',s:'3 \u00d7 8/leg'},
   {id:'latlunge',n:'Lateral lunge',sub:'Goblet \u2014 one DB at the chest \u00b7 the only frontal-plane work',s:'3 \u00d7 8/leg'},
   {id:'slhipthrust',n:'Single-leg hip thrust',sub:'Shoulders on a bench \u00b7 load on the working hip \u00b7 LOAD IT \u2014 see #34',s:'3 \u00d7 10/leg'},
-  {id:'calfsl',n:'Single-leg calf raise',sub:'WEAK SIDE FIRST, match the strong side to it \u00b7 track the GAP \u00b7 the week\u2019s only gastroc work',s:'3 \u00d7 15/leg'},
+  {id:'calfsl',n:'Single-leg calf raise',sub:'WEAK SIDE FIRST, match the strong side to it \u00b7 3s lowering \u00b7 track the GAP, not the load \u00b7 the week\u2019s only gastroc work',s:'3 \u00d7 8\u201310/leg'},
   {id:'core',n:'Core superset',sub:'Dead bug \u00b7 Side plank L/R \u00b7 Bird dog \u00b7 SL glute bridge L/R',s:'2 rounds<br>45s each',bw:1}]};
 // change #25 \u2014 hill weeks get LOWER_UNI without its first exercise (the box jump). ex[0] IS the
 // box jump; if that order ever changes this slice() must change with it.
@@ -790,22 +798,48 @@ function lowerUniFor(idx){
 // off, partly offset by the warm-up sets and plate changes a barbell costs.
 // \u26a0\ufe0f 'frsquat' KEEPS ITS ID so logged history carries forward \u2014 but the Last column now mixes
 // DB weights with barbell weights. Treat any frsquat entry before Dec 2026 as a DB figure.
-var LOWER_HEAVY={title:'Lower A',mins:56,ex:[
+// \u2b50 CHANGE #36, Dec 14 2026 \u2014 LOADED CORE REPLACES THE PORTABLE SUPERSET HERE. This is the
+// repair for #35's biggest cost: deleting Monday took loaded core from 2\u00d7/wk to 1\u00d7, and the file's
+// own note says why that matters \u2014 "once a week is the floor for a strength progression, twice is
+// where it moves." The side-plank progression is also a declared obligation discharged by #32.
+// \u26a0\ufe0f THIS BREAKS A DOCUMENTED RULE, DELIBERATELY. Change #32 states "UPPER = gym block \u00b7
+// LOWER = portable block. No exceptions." Its justification is equipment: "Tue/Sun LOWER sessions
+// are in Chris's basement." THAT PREMISE IS WRONG, and contradicted by change #33 WRITTEN THE SAME
+// DAY, which has Tuesday as "reliably available (Marblehead, gym, evening, after the morning run)."
+// Two comments, same date, disagreeing about where Tuesday happens. Tuesday is a gym, so the cable
+// Pallof runs fine and the rule's reason does not apply here. SUNDAY keeps the portable block.
+// \u26a0\ufe0f Core frequency is now 3\u00d7/wk \u2014 loaded Tue + Fri, portable Sun \u2014 down from 4\u00d7.
+// mins 56 \u2192 59: the loaded block runs ~8 min against the portable one's ~5\u20136.
+var LOWER_HEAVY={title:'Lower A',mins:59,ex:[
   {id:'frsquat',n:'Barbell front squat',s:'4 \u00d7 6\u20138'},
   {id:'rdl',n:'Barbell Romanian deadlift',s:'4 \u00d7 8\u201310'},
   {id:'bulgarian',n:'Bulgarian split squat',s:'3 \u00d7 8/leg'},
-  {id:'calfseat',n:'Seated calf raise',sub:'Soleus \u2014 knee bent',s:'3 \u00d7 15'},
-  {id:'core',n:'Core superset',sub:'Dead bug \u00b7 Side plank L/R \u00b7 Bird dog \u00b7 SL glute bridge L/R',s:'2 rounds<br>45s each',bw:1}]};
+  {id:'calfseat',n:'Seated calf raise',sub:'Soleus \u2014 knee bent',s:'3 \u00d7 15'}].concat(GYM_CORE)};
 // \u2b50 FRIDAY. This is the object Friday actually renders (STR_V2.fri, from week 38) and therefore
 // the only place change #32 belongs. mins 65 \u2192 68: the loaded block runs ~8 min against the
 // portable superset's ~5\u20136.
-var UPPER_A={title:'Upper A',mins:68,ex:[
+// \u2b50 CHANGE #38, Dec 14 2026 \u2014 FACE PULL + DB LATERAL RAISE ADDED, as a superset.
+// The face pull was Chris's: his pressing-to-pulling ratio justifies direct rear-delt and external
+// rotation work, and it matters more once Monday is gone.
+// The LATERAL RAISE is the necessary companion, not a bonus. #35 deleted Upper B, which held the
+// only direct medial-delt work in the week \u2014 without this, Upper A's sole medial delt stimulus is
+// the overhead press, with no isolation at all. At 48, pressing overhead weekly, that is the one
+// loss from #35 worth repairing.
+// \u2b50 SUPERSETTED deliberately: both are light, both shoulder-adjacent, and the pair costs ~5 min
+// against ~8 for two separate stations. Upper A runs as six working stations plus core.
+// \u26a0\ufe0f 'latraise' REUSES ITS ID from UPPER_B on purpose \u2014 same movement, so the logged weight
+// history carries straight across rather than restarting. Same principle as 'row' and 'triov' in #17.
+// mins 68 \u2192 73. Friday has no run and is the session that must stand alone as a complete
+// programme, which is exactly the property #35 leans on \u2014 so it is the right place to be long.
+var UPPER_A={title:'Upper A',mins:73,ex:[
   {id:'ohp',n:'Overhead press',s:'4 \u00d7 6\u20138'},
   {id:'row',n:'Chest-supported row',s:'4 \u00d7 8\u201310'},
   {id:'dbbench',n:'DB bench press',s:'4 \u00d7 6\u20138'},
   {id:'pulldown',n:'Lat pulldown',s:'4 \u00d7 8\u201310'},
   {id:'curl',n:'DB curl',sub:'Superset with the skullcrusher below',s:'2 \u00d7 10\u201312'},
-  {id:'triov',n:'Skullcrusher',s:'2 \u00d7 12\u201315'}].concat(GYM_CORE)};
+  {id:'triov',n:'Skullcrusher',s:'2 \u00d7 12\u201315'},
+  {id:'facepull',n:'Face pull',sub:'Cable \u00b7 rear delt + external rotation \u00b7 superset with the lateral raise below',s:'3 \u00d7 12\u201315'},
+  {id:'latraise',n:'DB lateral raise',s:'3 \u00d7 12\u201315'}].concat(GYM_CORE)};
 // \u2b50 MONDAY. Change #32 extended here Nov 30 on Chris's question \u2014 "worth doing this core version
 // on upper days and the core superset on lower days?" Yes, and the argument is stronger than the
 // Friday-only version: it is a SUBSTITUTION, not an addition. Core frequency stays at 4\u00d7/week
@@ -838,11 +872,34 @@ var UPPER_B={title:'Upper B',mins:53,ex:[
 // "do not let the four-day structure appear retroactively" constraint is not violated.
 // ⚠️ SIDE EFFECT, deliberate: week 39 is a deload week, and V2 short-circuits the phase logic
 // (see #23), so its Friday now renders UPPER_A in full where it would have been UPPER_DELOAD.
+// \u2b50\u2b50 CHANGE #35, Dec 14 2026 \u2014 MONDAY BECOMES A FULL REST DAY, from week 42 (idx 41).
+// Chris: "having NO full rest days may compromise the sustainability of the overall program over
+// time." He is right about the premise \u2014 the week ran Mon lift / Tue run+lift / Wed run / Thu run
+// / Fri lift / Sat long run / Sun run+lift. Seven days, seven sessions, nothing empty.
+// \u2b50 MONDAY IS THE ONLY DAY THAT COULD GO. Friday is the no-skip standalone programme, Tue and
+// Sun carry the lower work, Wed/Thu/Sat are runs. Upper B is the one session the design itself
+// marked expendable \u2014 Chris, on file: "not optional, but if I find that not having any days off is
+// too much Monday can be skipped without inhibiting the overall program." The escape hatch was
+// written a month before it was used. It also sat at the worst point in the week: after Saturday's
+// long run plus Sunday's run plus Sunday's Lower B, and the day before Tuesday's push run + heavy
+// barbell lower.
+// \u26a0\ufe0f THIS IS AN ADHERENCE CHANGE, NOT A RECOVERY ONE. Upper-body lifting on a day with no run
+// costs little systemically; what it cost was time and willpower across seven straight days.
+// Adherence is category 1, so the case is strong \u2014 but do not re-file it as fatigue management.
+// \u26d4 UPPER_B IS NOT DELETED, and must not be. It still serves weeks 39\u201341 (idx 38\u201340), so
+// removing it would REWRITE HISTORY exactly as editing UPPER_FULL would \u2014 Chris would open week 40
+// and see a Monday he never did. The `to` bound is the correct instrument.
+// \u2b50 WHAT #1 COSTS, and how it is paid for:
+//   \u00b7 Loaded core 2\u00d7/wk \u2192 1\u00d7. REPAIRED by #36 (loaded core moves onto Lower A).
+//   \u00b7 DB lateral raise \u2014 Upper A had no medial-delt isolation at all. REPAIRED by #38.
+//   \u00b7 Single-arm DB row and incline DB press are genuinely lost. Judged minor: chest-supported row
+//     plus pulldown cover pulling volume, the Pallof covers anti-rotation, and DB bench plus OHP
+//     cover most of the incline angle.
 var STR_V2={
   tue:{from:39,s:LOWER_HEAVY},
   fri:{from:37,s:UPPER_A},
   sun:{from:40,s:LOWER_UNI},
-  mon:{from:38,s:UPPER_B}
+  mon:{from:38,to:40,s:UPPER_B}      // #35 \u2014 ends after wk41; Monday is rest from wk42 on
 };
 var STRENGTH_PHASES=[
  {from:27,to:28,name:'Foundation',tue:TUE_FOUNDATION,deload:false},
@@ -890,7 +947,9 @@ function strSession(idx,dk){
   // change #25 — Sunday drops the box jump in any week carrying a hill session. Hills and box
   // jumps are the same stimulus (explosive / elastic); running both is three calf-and-Achilles
   // loadings in one week alongside Tuesday's heavy bilateral. The single-leg calf raise STAYS.
-  if(v&&idx>=v.from){                    // change #28 — the deload flag now reaches the V2 sessions
+  // change #35 — `to` is OPTIONAL and only Monday carries one. A day past its `to` falls through
+  // to the pre-#17 branch below, which returns null for anything that is not tue or fri.
+  if(v&&idx>=v.from&&(v.to===undefined||idx<=v.to)){  // change #28 — the deload flag reaches V2
     var vs=(dk==='sun')?lowerUniFor(idx):v.s, vp=strPhase(idx);
     return (vp&&vp.deload)?deloadSets(vs):vs;
   }
