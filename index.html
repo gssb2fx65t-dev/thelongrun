@@ -778,9 +778,38 @@ var LOWER_UNI={title:'Lower B',mins:57,ex:[
   {id:'core',n:'Core superset',sub:'Dead bug \u00b7 Side plank L/R \u00b7 Bird dog \u00b7 SL glute bridge L/R',s:'2 rounds<br>45s each',bw:1}]};
 // change #25 \u2014 hill weeks get LOWER_UNI without its first exercise (the box jump). ex[0] IS the
 // box jump; if that order ever changes this slice() must change with it.
+// \u2500\u2500 \u2b50\u2b50 CHANGE #40, Dec 15 2026 \u2014 BOTH PLYOMETRICS PULLED, PHASED BACK ONE AT A TIME. \u2500\u2500
+// Chris: "remove both the box jumps and the pogos and add them back (one at a time, box first then
+// pogos) after the Jan reload week. This is a preventative measure to hedge against an injury in
+// the short-term while my body works through the increased load."
+// \u2b50 WHY, and it is a load argument rather than a plyometric one. Week 38 was 40 mi on TWO strength
+// sessions and produced the best autonomic readings on file (HRV z +1.19, RHR z \u22120.58). This week is
+// 36 mi on THREE \u2014 strength minutes went 122 \u2192 189 (242 before Monday was cut), running came down
+// ~40 min, so TOTAL training time is UP ~27 min/wk against wk38 with all of the addition in the
+// less familiar stimulus. Weeks 40 and 41 both came back adverse-together, RHR reaching z +2.09.
+// \u26d4 THE SEQUENCING BROKE, which is the real finding. The conversion was designed to add strength
+// WHILE RUNNING HELD AT 38. Instead the ramp completed while running collapsed to 14 and then 30, so
+// the strength increase landed without the running base it was meant to sit on, and running was then
+// rebuilt on top of an already-elevated strength load. Plan executed in the wrong order, not badly.
+// \u2b50 PLYOS CHOSEN as the thing to pull because they are the only pure ADDITION in the lower sessions
+// \u2014 everything else either replaced something or is load-bearing for a known deficit. The calf raise
+// change (#37) stays: it substitutes load for volume rather than adding a session, and it targets the
+// left-side deficit found Dec 13. Novelty density was the other half: barbell squat/RDL (Dec 6),
+// weekly push running, and first-ever single-leg calf work (Dec 13) all went in inside nine days.
+// \u26a0\ufe0f PHASE-IN SCHEDULE. 0-BASED idx; week number = idx + 1.
+//   wk41 (idx 40) \u2014 UNCHANGED. Already performed Dec 13 with box jumps. Do not rewrite it.
+//   wk42\u2013wk46 (idx 41\u201345) \u2014 NEITHER. Starts with Sunday Dec 20, which has not happened yet.
+//   wk47 (idx 46) \u2014 BOX JUMP returns, first Sunday after the Jan 11 deload.
+//   wk48 (idx 47) \u2014 POGO returns. Both live from here.
+// \u26a0\ufe0f The hill-week branch is untouched and still fires first, so March behaves exactly as before.
+// \u26a0\ufe0f KNOWN AND NOT FIXED: wk41 renders the pogo, which did not exist on Dec 13 (added Dec 14 by
+// \u2014 #34). Cosmetic, affects one past week, and fixing it would mean a second LOWER_UNI object.
 function lowerUniFor(idx){
-  if(!hillN(idx,'thu'))return LOWER_UNI;
-  return {title:LOWER_UNI.title,mins:37,ex:LOWER_UNI.ex.slice(1)};
+  if(hillN(idx,'thu'))return {title:LOWER_UNI.title,mins:37,ex:LOWER_UNI.ex.slice(1)};
+  if(idx>=47||idx<=40)return LOWER_UNI;                       // both \u00b7 wk48+ and wk41 history
+  var drop=(idx>=46)?['pogo']:['box','pogo'];                 // wk47 box only \u00b7 wk42-46 neither
+  return {title:LOWER_UNI.title,mins:(idx>=46)?55:50,
+          ex:LOWER_UNI.ex.filter(function(e){return drop.indexOf(e.id)<0;})};
 }
 // \u2500\u2500 \u2b50 TUESDAY IS THE NO-SKIP DAY \u2014 change #33, Nov 30 2026. \u2500\u2500
 // Gains the BULGARIAN SPLIT SQUAT from Sunday. Tuesday is reliably available (Marblehead, gym,
