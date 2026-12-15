@@ -600,15 +600,16 @@ function weekTotal(idx){
 }
 
 // ── STRENGTH PROGRAM ──────────────────────────────────────────────
-// Tuesday (lower) is PHASED — lower body is where running interference lives.
-// Sunday (upper+core) is CONSTANT — no running interference — ramped by LOAD only,
-// except it deloads on the running recovery weeks (31, 35, 39).
+// HISTORICAL HEADER (pre-#17): Tuesday lower was PHASED via STRENGTH_PHASES; Sunday was upper+core.
+// \u26d4 CORRECTED Dec 15 (#41): from week 42 the week is Sun Lower B \u00b7 Mon rest \u00b7 Tue Lower A \u00b7 Fri Upper A
+// (STR_V2 below). Deloads reach those sessions through STRENGTH_PHASES.deload + deloadSets() (#28) \u2014 wk46 (#39).
 var STRENGTH_START=27; // 0-based idx => week 28
-// \u2500\u2500 \u2b50 GYM CORE BLOCK \u2014 change #32, Nov 30 2026. FRIDAY (upper) ONLY. \u2500\u2500
-// Replaces the portable bodyweight superset on the ONE session that happens at a gym.
-// Tue/Sun LOWER sessions are in Chris's basement and KEEP the portable version untouched \u2014
-// that circuit earns its place by being doable anywhere in ~5 min, and the moment it needs a
-// cable machine it stops surviving January. Do NOT let this block leak onto basement days.
+// \u2500\u2500 \u2b50 GYM CORE BLOCK \u2014 change #32, Nov 30 2026. Now on UPPER A (Fri) and LOWER A (Tue, #36). \u2500\u2500
+// Replaces the portable bodyweight superset on GYM sessions.
+// \u26d4 CORRECTED Dec 15 (#41): this header used to say "FRIDAY ONLY", that "Tue/Sun LOWER sessions are in
+// Chris's basement", and "Do NOT let this block leak onto basement days". Tuesday is a gym (#33), and #36 put
+// the block there deliberately. SUNDAY (Lower B) keeps the portable superset \u2014 that circuit earns its place
+// by being doable anywhere in ~5 min, which is what Sunday's travel-day fragility needs.
 //
 // \u2b50 THE REAL REASON, which is not variety: THE PORTABLE SUPERSET CANNOT PROGRESS.
 // Four bodyweight isometrics held for time have only two levers \u2014 longer holds or more rounds \u2014
@@ -641,10 +642,10 @@ var STRENGTH_START=27; // 0-based idx => week 28
 // Core does NOT deload \u2014 both objects carry the identical block, which is the existing precedent
 // (the portable superset was also identical in FULL and DELOAD). Progression stays uninterrupted.
 // mins 43\u219246 and 37\u219240: the loaded block runs ~8 min against the portable one's ~5\u20136.
-// ⚠️ SHARED BY REFERENCE into both UPPER objects via .concat(). Verified safe Nov 30: the only
-// reader is buildStrengthSlot (L~841, `var e=s.ex[i]`) and it never writes, and deloadSets()
+// ⚠️ SHARED BY REFERENCE into UPPER_A, UPPER_B and LOWER_HEAVY via .concat() (LOWER_HEAVY joined in #36).
+// Verified safe Nov 30: the only reader is buildStrengthSlot (`var e=s.ex[i]`) and it never writes, and deloadSets()
 // constructs fresh objects rather than mutating. KEEP IT READ-ONLY — anything that mutates an
-// exercise object in place would silently change both Friday variants at once.
+// exercise object in place would silently change every session that carries this block at once.
 var GYM_CORE=[
   {id:'pallof',n:'Pallof press',sub:'cable \u00b7 loaded anti-rotation',s:'2 \u00d7 10\u201312/side'},
   {id:'scmarch',n:'Suitcase march in place',sub:'1 DB \u00b7 knees to hip height \u00b7 straps if grip fails',s:'2 \u00d7 30\u201340s/side'},
@@ -783,10 +784,14 @@ var LOWER_UNI={title:'Lower B',mins:57,ex:[
 // pogos) after the Jan reload week. This is a preventative measure to hedge against an injury in
 // the short-term while my body works through the increased load."
 // \u2b50 WHY, and it is a load argument rather than a plyometric one. Week 38 was 40 mi on TWO strength
-// sessions and produced the best autonomic readings on file (HRV z +1.19, RHR z \u22120.58). This week is
+// sessions and produced the best autonomic readings on file (HRV z +0.85, RHR z -0.68 as recorded at the
+// time; the Dec 15 pull, wake-date, baseline Aug 22-Dec 6, gives +0.75 / -0.64). This week is
 // 36 mi on THREE \u2014 strength minutes went 122 \u2192 189 (242 before Monday was cut), running came down
 // ~40 min, so TOTAL training time is UP ~27 min/wk against wk38 with all of the addition in the
-// less familiar stimulus. Weeks 40 and 41 both came back adverse-together, RHR reaching z +2.09.
+// less familiar stimulus. \u26d4 CORRECTED Dec 15 against the pull (wake-date, baseline Aug 22-Dec 6):
+// week 40 sat INSIDE the +/-0.5 band (HRV +0.10, RHR +0.02); week 41 was in the NOTE band (HRV -0.36,
+// RHR +0.64). The z +2.1 is a SINGLE MORNING (Dec 8, RHR 65), not a weekly value. Neither week reached ACT \u2014
+// this change is a hedge on novelty density, not a response to an adverse read.
 // \u26d4 THE SEQUENCING BROKE, which is the real finding. The conversion was designed to add strength
 // WHILE RUNNING HELD AT 38. Instead the ramp completed while running collapsed to 14 and then 30, so
 // the strength increase landed without the running base it was meant to sit on, and running was then
@@ -873,7 +878,8 @@ var UPPER_A={title:'Upper A',mins:73,ex:[
 // on upper days and the core superset on lower days?" Yes, and the argument is stronger than the
 // Friday-only version: it is a SUBSTITUTION, not an addition. Core frequency stays at 4\u00d7/week
 // (Mon, Tue, Fri, Sun); only the VERSION differs, by location.
-// THE RULE IS NOW: UPPER = gym block \u00b7 LOWER = portable block. No exceptions \u2014 which matters more
+// \u26d4 SUPERSEDED Dec 14 by #36: Lower A (Tue, a gym) now carries the gym block; only Sunday stays portable.
+// THE RULE WAS: UPPER = gym block \u00b7 LOWER = portable block. No exceptions \u2014 which matters more
 // than it sounds, because "Friday gets the special one" is the kind of rule that drifts and then
 // needs archaeology. The equipment enforces it anyway: the Pallof needs a cable and the basement
 // has two 30 lb DBs, so the portable block is not a compromise down there \u2014 it is the only thing
@@ -945,6 +951,8 @@ var STRENGTH_PHASES=[
  // week 43 runs with no strides and no hills. It does NOT lighten the four change-#17 sessions —
  // STR_V2 returns LOWER_HEAVY / UPPER_A / LOWER_UNI / UPPER_B before the phase logic is reached,
  // so deload never applies to them. A V2 deload has never been specified. OPEN ITEM.
+ // \u26d4 STALE \u2014 corrected Dec 15 (#41): the week-43 deload was removed Dec 13 when the WINTER HOLD opened,
+ // and the OPEN ITEM was closed by #28 (deloadSets() now reaches V2 sessions). Live deload: wk46, #39 below.
  {from:39,to:41,name:'Full',tue:TUE_FULL,deload:false},
  // \u2b50\u2b50 CHANGE #39, Dec 14 2026 \u2014 A DELOAD AT IDX 45 (WEEK 46, Jan 11). \u26d4 idx 45 IS week 46.
  // THE CASE IS STRENGTH, NOT RUNNING. After #23's week-43 deload was removed on Dec 13, this table
@@ -1326,7 +1334,7 @@ var HILL_WEEKS={};                                // was {40:6,43:6} — wks 41 
 function hillN(idx,dk){
   if(dk!=='thu')return 0;
   var n=HILL_WEEKS[idx]; if(!n)return 0;
-  var p=strPhase(idx); if(p&&p.deload)return 0;   // belt and braces — idx 42 is not in the map anyway
+  var p=strPhase(idx); if(p&&p.deload)return 0;   // belt and braces — deload weeks (e.g. idx 45, wk46) get no hills even if mapped
   return n;
 }
 
@@ -1338,7 +1346,7 @@ function hillN(idx,dk){
 // Structure is base / push / base in ONE CONTINUOUS run. Continuous, not reps: the point is learning
 // what the gear feels like once it settles, which intervals hide. Lap at both transitions so the
 // Monday pull reads the three segments separately.
-// ⚠️ 0-BASED idx. idx 39 => week 40 (2 push mi) · idx 41 => week 42 (3 push mi).
+// ⚠️ 0-BASED idx. idx 39 => week 40 (2 push mi) · idx 41 => week 42 (2 push mi \u2014 planned at 3, held at 2 by #31).
 // Week 40 opens at 2 rather than 3 because LOWER_HEAVY debuts that same Tuesday — front-rack squats
 // 4×6–8 is a new movement and first-time soreness peaks 24–48 h later. Week 40 is the ONLY week in
 // the block whose Wed and Thu are both easy, which is why the strength debut stays there.
@@ -1449,8 +1457,13 @@ function buildSlots(idx,todayDayIdx){
     var dk=DAYS[i],label=DAY_LABELS[i],dist=days[dk];
     var isToday=(i===todayDayIdx),hasRun=dist!==null&&dist!==undefined;
     var isOrigAnchor=(dk==='sat'||dk==='tue')&&w.days[dk];
+    // change #41, Dec 15 2026 — the value match below exists so a DRAGGED pillar keeps its styling. It used to
+    // run on every day, so any day whose distance merely EQUALLED Tuesday's or Saturday's rendered as a pillar:
+    // from wk42 Thu 6 = Tue 6, and Thursday showed green in every hold week. Now it only applies to a day whose
+    // value was actually changed by an override (drag or edit). Unmoved Tue/Sat keep isOrigAnchor as before.
+    var ovW=weekOverrides[idx],moved=!!(ovW&&(dk in ovW)&&((ovW[dk]||null)!==(w.days[dk]||null)));
     var isAnchor=false;
-    if(dist){if(dist===w.days.sat)isAnchor=true;if(dist===w.days.tue)isAnchor=true;if(isOrigAnchor)isAnchor=true;}
+    if(dist){if(isOrigAnchor)isAnchor=true;if(moved&&(dist===w.days.sat||dist===w.days.tue))isAnchor=true;}
     var done=isCompleted(idx,dk)&&hasRun;
     var isSki=isSkiVal(dist);
     var cls='day-slot ';
@@ -1823,18 +1836,22 @@ function renderNow(obs,locIdx){
       return'<div class="factor-row"><div class="factor-name">'+f[0]+'</div><div class="factor-bar-wrap"><div class="factor-bar" style="width:'+(f[1]*10)+'%;background:'+scoreColor(f[1])+'"></div></div><div class="factor-score">'+f[1].toFixed(1)+'</div></div>';
     }).join('')+'</div>';
   document.getElementById('csCondCard').style.display='block';
-  var week=WEEKS[getAutoWeekIdx()];
+  // change #41, Dec 15 2026 — WEEKS rows have no `sat` field (it lives in .days), so this card printed
+  // "Sat long run: undefined mi" and buildRecs()' Saturday advice could never fire. It also ignored edits.
+  // Now reads the LIVE week: getWeekDays() for Saturday (numeric only) and weekTotal() for the total.
+  var wIdx=getAutoWeekIdx(),week=WEEKS[wIdx],wDays=getWeekDays(wIdx);
+  var wSat=(typeof wDays.sat==='number')?wDays.sat:null,wTot=weekTotal(wIdx);
   document.getElementById('csWeekCard').innerHTML=
     '<div class="card"><div class="week-banner">'+
     '<div><div class="week-label-sm">Current training week</div>'+
     '<div class="week-name">Week '+week.n+' of 52 &nbsp;&middot;&nbsp; '+week.date+'</div>'+
-    '<div class="week-detail">Sat long run: '+week.sat+' mi &nbsp;&middot;&nbsp; Total: '+week.total+' mi</div></div>'+
+    '<div class="week-detail">Sat long run: '+(wSat!==null?wSat+' mi':'—')+' &nbsp;&middot;&nbsp; Total: '+wTot+' mi</div></div>'+
     '<span class="badge badge-'+week.type+'">'+week.label+'</span></div></div>';
   var alertHtml='';
   if(s<=2)alertHtml='<div class="alert-cs alert-danger">&#9888; Dangerous conditions — strongly recommended to move indoors or take a rest day.</div>';
   else if(s<=3.5)alertHtml='<div class="alert-cs alert-warn">&#9888; Difficult conditions — significant modifications required.</div>';
   document.getElementById('csAlertBox').innerHTML=alertHtml;
-  var recs=buildRecs(result,obs,week,locIdx);
+  var recs=buildRecs(result,obs,{n:week.n,type:week.type,sat:wSat},locIdx);
   document.getElementById('csRecList').innerHTML=recs.map(function(r){return'<div class="rec-item"><div class="rec-icon">'+r.i+'</div><div class="rec-text">'+r.t+'</div></div>';}).join('');
   document.getElementById('csRecCard').style.display='block';
   document.getElementById('csLastUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' \u00b7 '+LOCS[locIdx].name;
@@ -2152,7 +2169,7 @@ function renderFuel(){
     '<div style="display:flex;align-items:baseline"><span style="font-family:\'DM Serif Display\',serif;font-size:38px;line-height:1;color:var(--blue-pale)">'+fComma(fR50(w.total))+'</span>'+
     '<span style="font-size:13px;color:var(--muted);margin-left:6px">cal · '+(Math.round(miles*10)/10)+' mi · '+lifts+' lift'+(lifts===1?'':'s')+'</span></div>'+
     '<div style="font-size:11.5px;color:var(--muted);margin-top:4px">Three numbers, not seven.</div></div>';
-  // Weeks 45–52 are still zeroed TBD. With no mileage every day lands on the 2,200 floor,
+  // Weeks 49–52 are still zeroed TBD. With no mileage every day lands on the 2,200 floor,
   // which would read as a target rather than as an absence. Say so instead.
   if(miles===0){
     h+='<div class="tgt"><div class="tgt-note" style="color:var(--amber-light)">No runs in the plan for this week yet — targets appear once the week is filled in.</div></div>';
@@ -2225,6 +2242,9 @@ function init(){
   currentWeekIdx=getHomeWeekIdx();
   document.getElementById('headerDate').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase();
   renderHome();
+  // change #41, Dec 15 2026 — the Now tab's location pills were only drawn by selectNowLoc(), i.e. after a
+  // pill was tapped, and nothing drew them first. The row rendered empty and the tab was stuck on Marblehead.
+  renderNowLocSelector();
   // Load Marblehead weather (drives home tab comfort badges)
   loadNow(0);
 }
