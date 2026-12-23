@@ -37,13 +37,15 @@ function save() {
 const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s);
 const cleanNum = v => { const m = String(v == null ? '' : v).replace(',', '.').match(/\d*\.?\d*/); return m && /\d/.test(m[0]) ? m[0] : ''; };
+// A note dropped from the plan. Weeks edited before then still carry it.
+const RETIRED = 'Record HR, no cap';
 function cleanRun(r) {
   const mi = Number(obj(r).mi);
   if (!(mi > 0 && mi < 200)) return null;
   const o = {mi};
   if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
-  if (typeof r.effort === 'string') o.effort = r.effort;
+  if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
   return o;
 }
@@ -63,7 +65,7 @@ function clean(d) {
   }
   for (const [k, v] of Object.entries(obj(d.edits))) if (isDate(k) && v && v.runs) {
     const runs = {}; for (const day of DAYS) { const r = cleanRun(v.runs[day]); if (r) runs[day] = r; }
-    out.edits[k] = {runs, base: String(v.base || '')};
+    out.edits[k] = {runs, base: String(v.base || '').split(`,"effort":"${RETIRED}"`).join('')};
   }
   for (const [k, v] of Object.entries(obj(d.weights))) if (/^\w+$/.test(k) && Array.isArray(v)) {
     const list = v.map(e => isDate(obj(e).date) && Array.isArray(e.sets) ? {date: e.date, sets: e.sets.map(cleanNum)}

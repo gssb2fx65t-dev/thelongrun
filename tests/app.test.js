@@ -11,7 +11,7 @@ async function open(when,{ls={},w,fail,dark}={}){const c=await b.newContext({vie
  p.txt=s=>p.locator(s).first().innerText().then(t=>t.replace(/\s+/g,' '));p.st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('longrun-1')));p.shot=async n=>shots&&p.screenshot({path:shots+'/'+n+'.png',fullPage:false});return p;}
 const day=(p,d)=>p.locator(`.row:has([data-date="${d}"])`).first().innerText().then(t=>t.replace(/\s+/g,' '));
 const T=[
-async()=>{const p=await open('2026-12-23T12:00:00-05:00');has(await p.txt('.top'),'Wed, Dec 23','date');has(await p.txt('.hero'),'4','miles');has(await p.txt('.lead'),'6 × 20s strides. Record HR, no cap','lead');await p.shot('week');
+async()=>{const p=await open('2026-12-23T12:00:00-05:00');has(await p.txt('.top'),'Wed, Dec 23','date');has(await p.txt('.hero'),'4','miles');is(await p.txt('.lead'),'6 × 20s strides','lead');await p.shot('week');
  is(await p.evaluate(()=>document.documentElement.scrollWidth),390,'no sideways scroll');
  await p.locator('.tick[data-date="2026-12-22"][data-what=run]').tap();has(await p.txt('.legend'),'6 of 32','miles done');is((await p.st()).done,{'2026-12-22':{run:true}},'run only');
  await p.locator('.tick[data-date="2026-12-22"][data-what=run]').tap();is((await p.st()).done,{},'untick');await p.locator('.tick[data-date="2026-12-22"][data-what=run]').tap();
@@ -51,5 +51,8 @@ async()=>{const p=await open('2026-12-23T12:00:00-05:00');const mv=async(a,b)=>{
 async()=>{const p=await open('2026-12-25T10:00:00-05:00');has(await p.txt('main'),'Loading day: carbs','note without calories');is(/\d cal/.test(await p.txt('main')),false,'no calories yet');await p.locator('.setup').tap();await p.waitForTimeout(150);await p.shot('body');
  for(const [k,v] of [['lb','150'],['ft','5'],['in','6'],['age','40']])await p.locator(`[data-body=${k}]`).fill(v);is((await p.st()).body,{lb:150,inches:66,age:40},'body saved');await p.evaluate(()=>loadWeather(true));await p.waitForTimeout(150);is(await p.evaluate(()=>document.activeElement.dataset.body),'age','typing kept');
  await p.locator('[data-body=age]').fill('');is((await p.st()).body.age,40,'half-typed ignored');await p.locator('nav a').first().tap();await p.waitForTimeout(150);has(await p.txt('.fuel'),' cal, loading day','calories');is(await p.locator('.setup').count(),0,'setup gone');await p.reload();await p.waitForTimeout(200);has(await p.txt('.fuel'),' cal','kept');}
+,async()=>{const e='Record HR, no cap',o=(mi,x)=>({mi,...x}),plan=[null,o(6,{push:[2,2,2],effort:'RPE 6–7'}),o(4,{strides:6,effort:e}),o(6,{strides:6,effort:e}),null,o(12,{effort:e,long:true}),o(4,{effort:e})];
+ const p=await open('2026-12-23T12:00:00-05:00',{ls:{'longrun-1':{done:{},edits:{'2026-12-21':{base:JSON.stringify(plan),runs:{tue:plan[1],wed:o(5,{strides:6,effort:e}),thu:plan[3],sat:plan[5],sun:plan[6]}}},weights:{},place:0}}});
+ is(await p.txt('.lead'),'6 × 20s strides','old edit loses note');has(await p.txt('.hero'),'5','edit kept');has(await p.txt('.notice'),'changed this week','not flagged as plan change');}
 ];
 await Promise.all(T.map((t,i)=>t().catch(e=>{bad++;console.log('FAIL flow',i,e.message.slice(0,500))})));await b.close();console.log(ok+' passed, '+bad+' failed');process.exit(bad?1:0);})();

@@ -119,7 +119,6 @@ dialog #toast{position:static;margin-top:12px}
 // Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
 
 const run = (mi, extra) => ({mi, ...extra});
-const HR = 'Record HR, no cap';
 
 const CORE_GYM = [
   {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
@@ -166,28 +165,28 @@ const LIFTS = {
 };
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
-const hold = (effort, sun) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
+const hold = sun => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
-  wed: run(4, {strides: 6, effort}),
-  thu: run(6, {strides: 6, effort}),
-  sat: run(12, {long: true, effort}),
-  sun: run(4, {effort})}});
+  wed: run(4, {strides: 6}),
+  thu: run(6, {strides: 6}),
+  sat: run(12, {long: true}),
+  sun: run(4)}});
 const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
 
 const PLAN = {
   '2026-12-07': {label: 'Conversion', lifts: {mon: 'upperB', ...lifts3('lowerBfull')}, runs: {
-    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6, effort: HR}),
-    thu: run(6, {strides: 6, effort: HR}), sat: run(15, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6}),
+    thu: run(6, {strides: 6}), sat: run(15, {long: true}), sun: run(4)}},
   '2026-12-14': {label: 'Conversion', lifts: lifts3('lowerB'), runs: {
-    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6, effort: HR}),
-    thu: run(6, {strides: 6, effort: HR}), sat: run(16, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
-  '2026-12-21': hold(HR, 'lowerB'),
-  '2026-12-28': hold(HR, 'lowerB'),
-  '2027-01-04': hold(undefined, 'lowerB'),
+    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6}),
+    thu: run(6, {strides: 6}), sat: run(16, {long: true}), sun: run(4)}},
+  '2026-12-21': hold('lowerB'),
+  '2026-12-28': hold('lowerB'),
+  '2027-01-04': hold('lowerB'),
   '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {
     tue: run(5), wed: run(3), thu: run(4), sat: run(9, {long: true}), sun: run(3)}},
-  '2027-01-18': hold(undefined, 'lowerBbox'),
-  '2027-01-25': hold(undefined, 'lowerBfull'),
+  '2027-01-18': hold('lowerBbox'),
+  '2027-01-25': hold('lowerBfull'),
   '2027-02-01': blank(),
   '2027-02-08': blank(),
   '2027-02-15': blank(),
@@ -377,13 +376,15 @@ function save() {
 const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s);
 const cleanNum = v => { const m = String(v == null ? '' : v).replace(',', '.').match(/\d*\.?\d*/); return m && /\d/.test(m[0]) ? m[0] : ''; };
+// A note dropped from the plan. Weeks edited before then still carry it.
+const RETIRED = 'Record HR, no cap';
 function cleanRun(r) {
   const mi = Number(obj(r).mi);
   if (!(mi > 0 && mi < 200)) return null;
   const o = {mi};
   if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
-  if (typeof r.effort === 'string') o.effort = r.effort;
+  if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
   return o;
 }
@@ -403,7 +404,7 @@ function clean(d) {
   }
   for (const [k, v] of Object.entries(obj(d.edits))) if (isDate(k) && v && v.runs) {
     const runs = {}; for (const day of DAYS) { const r = cleanRun(v.runs[day]); if (r) runs[day] = r; }
-    out.edits[k] = {runs, base: String(v.base || '')};
+    out.edits[k] = {runs, base: String(v.base || '').split(`,"effort":"${RETIRED}"`).join('')};
   }
   for (const [k, v] of Object.entries(obj(d.weights))) if (/^\w+$/.test(k) && Array.isArray(v)) {
     const list = v.map(e => isDate(obj(e).date) && Array.isArray(e.sets) ? {date: e.date, sets: e.sets.map(cleanNum)}

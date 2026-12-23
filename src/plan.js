@@ -6,7 +6,6 @@
 // Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
 
 const run = (mi, extra) => ({mi, ...extra});
-const HR = 'Record HR, no cap';
 
 const CORE_GYM = [
   {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
@@ -53,28 +52,28 @@ const LIFTS = {
 };
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
-const hold = (effort, sun) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
+const hold = sun => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
-  wed: run(4, {strides: 6, effort}),
-  thu: run(6, {strides: 6, effort}),
-  sat: run(12, {long: true, effort}),
-  sun: run(4, {effort})}});
+  wed: run(4, {strides: 6}),
+  thu: run(6, {strides: 6}),
+  sat: run(12, {long: true}),
+  sun: run(4)}});
 const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
 
 const PLAN = {
   '2026-12-07': {label: 'Conversion', lifts: {mon: 'upperB', ...lifts3('lowerBfull')}, runs: {
-    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6, effort: HR}),
-    thu: run(6, {strides: 6, effort: HR}), sat: run(15, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6}),
+    thu: run(6, {strides: 6}), sat: run(15, {long: true}), sun: run(4)}},
   '2026-12-14': {label: 'Conversion', lifts: lifts3('lowerB'), runs: {
-    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6, effort: HR}),
-    thu: run(6, {strides: 6, effort: HR}), sat: run(16, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
-  '2026-12-21': hold(HR, 'lowerB'),
-  '2026-12-28': hold(HR, 'lowerB'),
-  '2027-01-04': hold(undefined, 'lowerB'),
+    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6}),
+    thu: run(6, {strides: 6}), sat: run(16, {long: true}), sun: run(4)}},
+  '2026-12-21': hold('lowerB'),
+  '2026-12-28': hold('lowerB'),
+  '2027-01-04': hold('lowerB'),
   '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {
     tue: run(5), wed: run(3), thu: run(4), sat: run(9, {long: true}), sun: run(3)}},
-  '2027-01-18': hold(undefined, 'lowerBbox'),
-  '2027-01-25': hold(undefined, 'lowerBfull'),
+  '2027-01-18': hold('lowerBbox'),
+  '2027-01-25': hold('lowerBfull'),
   '2027-02-01': blank(),
   '2027-02-08': blank(),
   '2027-02-15': blank(),
