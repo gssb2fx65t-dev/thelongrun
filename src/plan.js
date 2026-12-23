@@ -1,0 +1,88 @@
+// THE PLAN. A plan change request edits this file and nothing else.
+//
+// Weeks are keyed by their Monday. Each day can have a run, a lift, or both.
+//   run(miles, {push:[warm,push,cool], strides:n, effort:'...', long:true})
+//   lifts: day -> session name from LIFTS. deload:true halves the sets (never below 2).
+// Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
+
+const run = (mi, extra) => ({mi, ...extra});
+const HR = 'Record HR, no cap';
+
+const CORE_GYM = [
+  {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
+  {id: 'scmarch', name: 'Suitcase march in place', note: '1 DB, knees to hip height, straps if grip fails', sets: 2, reps: '30–40s/side'},
+  {id: 'splank', name: 'Side plank + top-leg lift', note: 'Add reps first, then ankle weight', sets: 2, reps: '8–10/side', bw: true}
+];
+const LOWER_B = [
+  {id: 'slrdl', name: 'Single-leg RDL', sets: 3, reps: '8/leg'},
+  {id: 'latlunge', name: 'Lateral lunge', note: 'Goblet, one DB at the chest', sets: 3, reps: '8/leg'},
+  {id: 'slhipthrust', name: 'Single-leg hip thrust', note: 'Shoulders on a bench, load on the working hip', sets: 3, reps: '10/leg'},
+  {id: 'calfsl', name: 'Single-leg calf raise', note: 'Weak side first, match the strong side to it. 3s lowering.', sets: 3, reps: '8–10/leg'},
+  {id: 'core', name: 'Core superset', note: 'Dead bug, side plank L/R, bird dog, SL glute bridge L/R', sets: 2, reps: '45s each', bw: true}
+];
+const BOX = {id: 'box', name: 'Box jump (step down)', sets: 3, reps: '5', bw: true};
+const POGO = {id: 'pogo', name: 'Single-leg pogo hops', note: 'Low amplitude, fast off the floor', sets: 3, reps: '20–30s/leg', bw: true};
+
+const LIFTS = {
+  lowerA: {title: 'Lower A', mins: 59, ex: [
+    {id: 'frsquat', name: 'Barbell front squat', sets: 4, reps: '6–8'},
+    {id: 'rdl', name: 'Barbell Romanian deadlift', sets: 4, reps: '8–10'},
+    {id: 'bulgarian', name: 'Bulgarian split squat', sets: 3, reps: '8/leg'},
+    {id: 'calfseat', name: 'Seated calf raise', note: 'Knee bent', sets: 3, reps: '15'},
+    ...CORE_GYM]},
+  upperA: {title: 'Upper A', mins: 73, ex: [
+    {id: 'ohp', name: 'Overhead press', sets: 4, reps: '6–8'},
+    {id: 'row', name: 'Chest-supported row', sets: 4, reps: '8–10'},
+    {id: 'dbbench', name: 'DB bench press', sets: 4, reps: '6–8'},
+    {id: 'pulldown', name: 'Lat pulldown', sets: 4, reps: '8–10'},
+    {id: 'curl', name: 'DB curl', note: 'Superset with the skullcrusher', sets: 2, reps: '10–12'},
+    {id: 'triov', name: 'Skullcrusher', sets: 2, reps: '12–15'},
+    {id: 'facepull', name: 'Face pull', note: 'Cable. Superset with the lateral raise', sets: 3, reps: '12–15'},
+    {id: 'latraise', name: 'DB lateral raise', sets: 3, reps: '12–15'},
+    ...CORE_GYM]},
+  upperB: {title: 'Upper B', mins: 53, ex: [
+    {id: 'dbrow', name: 'Single-arm DB row', sets: 3, reps: '8–10'},
+    {id: 'incline', name: 'Incline DB press', sets: 3, reps: '8–10'},
+    {id: 'latraise', name: 'DB lateral raise', sets: 3, reps: '12–15'},
+    {id: 'hammer', name: 'Hammer curl', sets: 3, reps: '10–12'},
+    {id: 'pushdown', name: 'Cable triceps pushdown', sets: 3, reps: '12–15'},
+    ...CORE_GYM]},
+  lowerB: {title: 'Lower B', mins: 50, ex: LOWER_B},                        // no jumps
+  lowerBbox: {title: 'Lower B', mins: 55, ex: [BOX, ...LOWER_B]},           // box jump back
+  lowerBfull: {title: 'Lower B', mins: 57, ex: [BOX, POGO, ...LOWER_B]}     // box jump and pogo
+};
+
+const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
+const hold = (effort, sun) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
+  tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
+  wed: run(4, {strides: 6, effort}),
+  thu: run(6, {strides: 6, effort}),
+  sat: run(12, {long: true, effort}),
+  sun: run(4, {effort})}});
+const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
+
+const PLAN = {
+  '2026-12-07': {label: 'Conversion', lifts: {mon: 'upperB', ...lifts3('lowerBfull')}, runs: {
+    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6, effort: HR}),
+    thu: run(6, {strides: 6, effort: HR}), sat: run(15, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+  '2026-12-14': {label: 'Conversion', lifts: lifts3('lowerB'), runs: {
+    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6, effort: HR}),
+    thu: run(6, {strides: 6, effort: HR}), sat: run(16, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+  '2026-12-21': hold(HR, 'lowerB'),
+  '2026-12-28': hold(HR, 'lowerB'),
+  '2027-01-04': hold(undefined, 'lowerB'),
+  '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {
+    tue: run(5), wed: run(3), thu: run(4), sat: run(9, {long: true}), sun: run(3)}},
+  '2027-01-18': hold(undefined, 'lowerBbox'),
+  '2027-01-25': hold(undefined, 'lowerBfull'),
+  '2027-02-01': blank(),
+  '2027-02-08': blank(),
+  '2027-02-15': blank(),
+  '2027-02-22': blank()
+};
+
+const LINKS = [
+  ['Fuel Week', 'https://claude.ai/artifact/48rjTt4CLUPF2tZ8uPDSJV'],
+  ['Twenty-Second Strides', 'https://claude.ai/artifact/MfSgi1DogCQ3rHZ5pK4ZEV'],
+  ['Marathon Bucket List', 'https://claude.ai/artifact/Y98ZAmRJFbCSjPca3rpD9V']
+];

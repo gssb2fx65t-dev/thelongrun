@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="The Long Run">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFsElEQVR4nO3cPZYbNxBFYfQc78ChjjLFTrQIp9qH1+N9aCOTOJ501kFHLXE4JLsBFFBVD/cL9dNkcPmEIaneShCXy+Xi/RzQZ9u2zf05eD0wAevzCHzqAxLxumbFPfxBiBi3RsY97MKEjCMjwja/ICGjlmXYL1YXKoWY0cayG5NXBiHDSu9ady80McNSb09dQRMzRujpqmneCRmz1B5BqheamDFTbW9VQRMzPNR0dzpoYoans/2Zvg8NeDsVNOuMCM50eBg0MSOSox6fBk3MiOhZl5yhIeVh0KwzInvU592giRkZ3OuUIwekfAqadUYmt72y0JDyIWjWGRldd8tCQwpBQ8qvoDluILO9XxYaUggaUrZSOG5ABwsNKQQNKQQNKS+cn6GEhYYUgoYUgoYUgoYUgoYUgoYUgoYUgoYUgoYUgoaUP7yfAOx8+fb906+9v706PBM/LLSIezE/+3VVG19Oyu1ssKssNQu9iFWWmqATq410hagJGlIIOqnWtVVfaYJekHLUBJ2QRZCqURP0whSjJuhkrCNUi5qgIYWgExm1pkorTdAopehETdBJzAhOIWqCFtX6ZaTsURN0Aq2RrRg1QQu6DnmVr43uCBp3ZV1pgg6uNqx7i7zS0YOgF7FK1AQdmMU61/y+1fPwRNCLUY+aoIMaGZBy1NyXQ0RtpO9vr82B/vXPj4e/99+/P5uuaYXbGATUElrL6tY8zp9/f62+vkfcHDkEtB4hzv69lphLeb7koxB0MLPPqUdRt8a8mx01QSdn8dH2o2v0xrybGTVBB+L5LsJt1FYx72ZFTdCJWX/xaL+edcy7GVETND4YFfNudNRLvg8d8T7K1h9zr2q5heY+ytqW+WAl8n2Uo6zzzHcjRn3ostxCH2Gpc1si6Mj3UY6yziqWCLoFS52TfNA9YY6OmheNPfmge0WKjuPGMemgrWIcEXWkF4oS6aAteQc4Y51nfX955OPIBh15Vb1fHMpkgx7FI0bOzudJBh353Yno6zz62DH6+pJBzzArTI91HhXdjDO6XNCRP+XLxDq+WT9wygVd6/3ttWsFv3z7fjrsbB9zW0U4839/SwXds5i98aiudW+Ms29lIBV0rduIR0adbZ2vtUbpcV8Ome9DW96cpXdt7103c9C3uHPSBNbBWEY9605IEDlyjDi/ep6pibndkv9J9mww+59rjVP1B8XI0i/0jGhmLibr3Cd90LVG39gQvlIHHe3GhtGvv4LUQdcaeWNDxJA26Eg3Nox6zRWlDbrWqBsbIpaUQUd5O8wqal4cdlIGXWtkMMQYyxJBj9YTNS8IW+mCjvolH8KMIV3QkRG1v1RBR11n78fEb6mCzqL2y0+wkyboDOtc8/jez09VmqAzehQtMY+T4vvQUT5IaUG8c0kuNBGtK3zQmdcZ84UPuhbrvLbQQbPOqBU66FqsM8IGzTqjRdiga7HOKCVo0KwzWoUMuhbrjF24oFln9AgXdC3WGddCBc06o1eooGuxzrgVJmjWGRbCBF2LdcY9IYJmnWElRNC1WGc84h406wxL7kHXYp3xjGvQrDOspVpo1hlHUgUNHEkTNOuMM9IEDZxB0JBC0JDiGjR36YQ194XmLp2w5B50KdylE3a2y+Vy8X4SgJUQCw1YIWhIedm2bfN+EoAVFhpSCBpSCBpSXkophXM0FGzbtrHQkELQkPIraI4dyGzvl4WGFIKGlA9Bc+xARtfdstCQ8iloVhqZ3PbKQkPK3aBZaWRwr9OHC03UiOxRnxw5IOVp0Kw0InrW5eFCEzUiOerx1JGDqBHBmQ45Q0PK6aBZaXg621/VQhM1PNR0V33kIGrMVNtbV5zcRgyjtA5n1w+FrDVG6Omq+10Oooal3p5MY+QIglZWw2j6PjRrjRaW3QwLkLXGkREDOHxRCRu3Rv5LPvWIQNzrmnUcdTvzErc+j5+p/gcL5SRceSHYtQAAAABJRU5ErkJggg==">
+<title>The Long Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14181f;--dim:#5b6470;--line:#e1e5ea;--acc:#1f4fd8;--on:#fff;--ring:#8d97a5;--field:#eff2f6;--bar:#cdd8f6;--did:#7f9bea;--lift:#a63d12;--warn:#a63d12;--tint:#eef2fd}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--ink:#f0f3f7;--dim:#a3adba;--line:#29313c;--acc:#8fadff;--on:#0f1730;--ring:#6b7686;--field:#1f2630;--bar:#2c3a5e;--did:#5673c4;--lift:#f0a27c;--warn:#f0a27c;--tint:#1a2234}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.4 'Schibsted Grotesk',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 100px)}
+button,.btn{font:inherit;color:var(--acc);background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+a{color:var(--acc);text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+h2{font-size:18px;font-weight:700;margin:30px 0 8px}
+h3{font-size:18px;font-weight:600}
+.dim{color:var(--dim)}.small{font-size:14px}.grow{flex:1;min-width:0}.warn{color:var(--warn)!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.top h1{font-size:19px;letter-spacing:-.01em;font-weight:700}
+.top>button,.top>a{font-weight:600;min-height:44px;display:flex;align-items:center}
+.hero{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}
+.huge{font-size:104px;font-weight:800;letter-spacing:-.06em;line-height:.9}
+.huge small{font-size:30px;letter-spacing:-.02em;margin-left:8px}
+.huge.word{font-size:60px;letter-spacing:-.045em;padding:8px 0}
+.lead{font-weight:600;font-size:17px}
+.advice{background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:10px;font-weight:500}
+.sub{display:block;font-size:14px;color:var(--dim);line-height:1.35}
+.cond{display:flex;align-items:center;gap:12px;color:var(--ink);padding:12px 0;margin-top:8px;min-height:56px}
+.cond b{font-weight:600}.big-score{font-size:26px;font-weight:700;color:var(--acc)}
+.setup{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.body{margin-top:12px}#bodynote{min-height:20px;margin-top:6px}
+.fuel{color:var(--dim);font-size:15px}
+.bars{display:flex;gap:8px;align-items:flex-end;margin-top:22px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--ink);font-size:14px;font-weight:600;min-height:126px}
+.bar i{display:block;width:100%;background:var(--bar);border-radius:5px;margin:4px 0 6px}
+.bar.did i{background:var(--did)}.bar.now i{background:var(--acc)}.bar.now{color:var(--acc)}
+.bar em,.legend em{display:inline-block;width:7px;height:7px;border-radius:50%;margin-top:5px}
+.bar em.on,.legend em{background:var(--lift)}
+.legend{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin:8px 0 14px}.legend em{margin:0 4px 1px 0}
+.row,.wk{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px}
+.row.joined+.row{border-top:0}
+.main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);min-height:58px;padding:8px 0;width:100%}
+.day{width:44px;flex:none;font-weight:700}
+.what{display:block;font-size:18px;font-weight:600;line-height:1.3}.what.lift{color:var(--lift)}.what.dim{font-weight:400}
+.todaylift{border:0;margin-top:10px}
+.score{font-weight:600;color:var(--dim)}
+.tick{width:48px;height:48px;flex:none;display:grid;place-items:center;margin-right:-4px}
+.tick span{width:40px;height:40px;border-radius:50%;border:2px solid var(--ring);display:grid;place-items:center;font-size:19px;font-weight:700;color:transparent}
+.tick[aria-pressed=true] span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.notice{background:var(--tint);border-radius:8px;padding:12px 14px;margin:10px 0}
+.notice button{font-weight:600;min-height:44px;margin-right:20px}
+.notice.slim{display:flex;align-items:center;justify-content:space-between;padding:2px 14px}.notice.slim button{margin:0}
+.miles{text-align:right}.miles b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.wk>.main{min-height:74px}.days{padding:0 0 12px 14px}
+.divide{height:3px;background:var(--ink);margin-bottom:-1px}
+.link{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-top:1px solid var(--line);font-weight:600}
+.pair{display:flex;gap:10px;margin-top:12px}
+.pair>*,.wide,.finish{flex:1;min-height:50px;border-radius:8px;background:var(--field);font-weight:600;display:flex;align-items:center;justify-content:center;position:relative}
+.pair input{position:absolute;inset:0;opacity:0;width:100%}.pair label:focus-within{outline:3px solid var(--acc)}
+.ex{border-top:1px solid var(--line);padding:16px 0}.ex:first-of-type{margin-top:14px}
+.exhead{display:flex;justify-content:space-between;gap:12px}.exhead b{font-weight:600;white-space:nowrap}
+.last{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--dim);min-height:44px}
+.last button{font-weight:600;min-height:44px;white-space:nowrap}
+.sets{display:flex;gap:8px}.sets label{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--dim)}
+.sets input{display:block;width:100%;height:50px;margin-top:4px;border:2px solid transparent;border-radius:8px;background:var(--field);color:var(--ink);font:600 20px 'Schibsted Grotesk',-apple-system,sans-serif;text-align:center}
+.sets input::placeholder{color:var(--dim);opacity:.8;font-weight:400}.sets input:focus{outline:0;border-color:var(--acc)}
+.finish{width:100%;margin-top:8px;background:var(--acc);color:var(--on)}.finish[aria-pressed=true]{background:var(--field);color:var(--acc)}
+.places{display:flex;gap:6px;background:var(--field);border-radius:10px;padding:4px;margin:14px 0}
+.places button{flex:1;min-height:42px;border-radius:7px;color:var(--ink);font-size:15px;font-weight:500}
+.places button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
+.nowwx{display:flex;align-items:center;gap:18px;margin:18px 0 12px}.nowwx .huge{font-size:76px}.nowwx p{font-size:15px}
+.hours{display:flex;gap:3px;align-items:flex-end;padding:2px 0 14px}
+.hours div{flex:1;text-align:center}.hours i{display:block;background:var(--did);border-radius:3px}.hours i.low{background:var(--lift)}
+.hours span{display:block;height:16px;font-size:12px;color:var(--dim);margin-top:3px}.hours .gone{opacity:.3}
+.places~.wk .day{width:48px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav a{flex:1;text-align:center;font-weight:600;color:var(--dim);padding:16px 0;min-height:56px}nav a[aria-current]{color:var(--acc)}
+dialog{border:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;padding:12px 20px calc(env(safe-area-inset-bottom) + 20px)}
+dialog::backdrop{background:rgba(10,14,22,.5)}dialog .top h2{margin:0;font-size:20px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 8px}
+.stepper b{font-size:40px;font-weight:800;letter-spacing:-.04em;min-width:132px;text-align:center}
+.stepper button{width:56px;height:56px;border-radius:50%;background:var(--field);font-size:28px;line-height:1}
+.mid{text-align:center;margin-bottom:14px}
+.move{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
+.move button{background:var(--field);border-radius:8px;min-height:58px;font-weight:600;font-size:14px}.move span{display:block;color:var(--dim);font-weight:400}
+button:disabled{opacity:.4}
+.wide{width:100%}.red{color:var(--warn)}
+#toast{position:fixed;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;z-index:3;font-weight:500}
+#toast button{color:var(--bg);text-decoration:underline;font-weight:700;min-height:44px;padding-left:16px}
+dialog #toast{position:static;margin-top:12px}
+#problem{background:var(--warn);color:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="problem" role="alert" hidden>Your changes aren’t being saved on this phone.</div>
+<main id="main"></main>
+<nav aria-label="Main"><a href="#week">This Week</a><a href="#plan">Plan</a></nav>
+<dialog id="sheet" aria-labelledby="sheettitle"><div id="sheetbody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// THE PLAN. A plan change request edits this file and nothing else.
+//
+// Weeks are keyed by their Monday. Each day can have a run, a lift, or both.
+//   run(miles, {push:[warm,push,cool], strides:n, effort:'...', long:true})
+//   lifts: day -> session name from LIFTS. deload:true halves the sets (never below 2).
+// Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
+
+const run = (mi, extra) => ({mi, ...extra});
+const HR = 'Record HR, no cap';
+
+const CORE_GYM = [
+  {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
+  {id: 'scmarch', name: 'Suitcase march in place', note: '1 DB, knees to hip height, straps if grip fails', sets: 2, reps: '30–40s/side'},
+  {id: 'splank', name: 'Side plank + top-leg lift', note: 'Add reps first, then ankle weight', sets: 2, reps: '8–10/side', bw: true}
+];
+const LOWER_B = [
+  {id: 'slrdl', name: 'Single-leg RDL', sets: 3, reps: '8/leg'},
+  {id: 'latlunge', name: 'Lateral lunge', note: 'Goblet, one DB at the chest', sets: 3, reps: '8/leg'},
+  {id: 'slhipthrust', name: 'Single-leg hip thrust', note: 'Shoulders on a bench, load on the working hip', sets: 3, reps: '10/leg'},
+  {id: 'calfsl', name: 'Single-leg calf raise', note: 'Weak side first, match the strong side to it. 3s lowering.', sets: 3, reps: '8–10/leg'},
+  {id: 'core', name: 'Core superset', note: 'Dead bug, side plank L/R, bird dog, SL glute bridge L/R', sets: 2, reps: '45s each', bw: true}
+];
+const BOX = {id: 'box', name: 'Box jump (step down)', sets: 3, reps: '5', bw: true};
+const POGO = {id: 'pogo', name: 'Single-leg pogo hops', note: 'Low amplitude, fast off the floor', sets: 3, reps: '20–30s/leg', bw: true};
+
+const LIFTS = {
+  lowerA: {title: 'Lower A', mins: 59, ex: [
+    {id: 'frsquat', name: 'Barbell front squat', sets: 4, reps: '6–8'},
+    {id: 'rdl', name: 'Barbell Romanian deadlift', sets: 4, reps: '8–10'},
+    {id: 'bulgarian', name: 'Bulgarian split squat', sets: 3, reps: '8/leg'},
+    {id: 'calfseat', name: 'Seated calf raise', note: 'Knee bent', sets: 3, reps: '15'},
+    ...CORE_GYM]},
+  upperA: {title: 'Upper A', mins: 73, ex: [
+    {id: 'ohp', name: 'Overhead press', sets: 4, reps: '6–8'},
+    {id: 'row', name: 'Chest-supported row', sets: 4, reps: '8–10'},
+    {id: 'dbbench', name: 'DB bench press', sets: 4, reps: '6–8'},
+    {id: 'pulldown', name: 'Lat pulldown', sets: 4, reps: '8–10'},
+    {id: 'curl', name: 'DB curl', note: 'Superset with the skullcrusher', sets: 2, reps: '10–12'},
+    {id: 'triov', name: 'Skullcrusher', sets: 2, reps: '12–15'},
+    {id: 'facepull', name: 'Face pull', note: 'Cable. Superset with the lateral raise', sets: 3, reps: '12–15'},
+    {id: 'latraise', name: 'DB lateral raise', sets: 3, reps: '12–15'},
+    ...CORE_GYM]},
+  upperB: {title: 'Upper B', mins: 53, ex: [
+    {id: 'dbrow', name: 'Single-arm DB row', sets: 3, reps: '8–10'},
+    {id: 'incline', name: 'Incline DB press', sets: 3, reps: '8–10'},
+    {id: 'latraise', name: 'DB lateral raise', sets: 3, reps: '12–15'},
+    {id: 'hammer', name: 'Hammer curl', sets: 3, reps: '10–12'},
+    {id: 'pushdown', name: 'Cable triceps pushdown', sets: 3, reps: '12–15'},
+    ...CORE_GYM]},
+  lowerB: {title: 'Lower B', mins: 50, ex: LOWER_B},                        // no jumps
+  lowerBbox: {title: 'Lower B', mins: 55, ex: [BOX, ...LOWER_B]},           // box jump back
+  lowerBfull: {title: 'Lower B', mins: 57, ex: [BOX, POGO, ...LOWER_B]}     // box jump and pogo
+};
+
+const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
+const hold = (effort, sun) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
+  tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
+  wed: run(4, {strides: 6, effort}),
+  thu: run(6, {strides: 6, effort}),
+  sat: run(12, {long: true, effort}),
+  sun: run(4, {effort})}});
+const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
+
+const PLAN = {
+  '2026-12-07': {label: 'Conversion', lifts: {mon: 'upperB', ...lifts3('lowerBfull')}, runs: {
+    tue: run(8, {push: [2, 2, 4], effort: 'RPE 6–7'}), wed: run(5, {strides: 6, effort: HR}),
+    thu: run(6, {strides: 6, effort: HR}), sat: run(15, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+  '2026-12-14': {label: 'Conversion', lifts: lifts3('lowerB'), runs: {
+    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6, effort: HR}),
+    thu: run(6, {strides: 6, effort: HR}), sat: run(16, {long: true, effort: HR}), sun: run(4, {effort: HR})}},
+  '2026-12-21': hold(HR, 'lowerB'),
+  '2026-12-28': hold(HR, 'lowerB'),
+  '2027-01-04': hold(undefined, 'lowerB'),
+  '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {
+    tue: run(5), wed: run(3), thu: run(4), sat: run(9, {long: true}), sun: run(3)}},
+  '2027-01-18': hold(undefined, 'lowerBbox'),
+  '2027-01-25': hold(undefined, 'lowerBfull'),
+  '2027-02-01': blank(),
+  '2027-02-08': blank(),
+  '2027-02-15': blank(),
+  '2027-02-22': blank()
+};
+
+const LINKS = [
+  ['Fuel Week', 'https://claude.ai/artifact/48rjTt4CLUPF2tZ8uPDSJV'],
+  ['Twenty-Second Strides', 'https://claude.ai/artifact/MfSgi1DogCQ3rHZ5pK4ZEV'],
+  ['Marathon Bucket List', 'https://claude.ai/artifact/Y98ZAmRJFbCSjPca3rpD9V']
+];
+
+// RULES. Comfort score, dew-point long run distance, fuel targets.
+
+const pick = (v, steps, last) => { for (const [max, out] of steps) if (v <= max) return out; return last; };
+
+function precipOf(code) {
+  if ([56, 57, 66, 67].includes(code)) return 'ice';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'snow';
+  if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82)) return 'rain';
+  if (code >= 95) return 'thunder';
+  return '';
+}
+function skyLabel(code) {
+  if (code <= 3) return ['Clear', 'Mostly clear', 'Partly cloudy', 'Overcast'][code];
+  if (code === 45 || code === 48) return 'Fog';
+  return {ice: 'Freezing rain', snow: 'Snow', rain: code <= 55 ? 'Drizzle' : code >= 80 ? 'Showers' : 'Rain', thunder: 'Thunderstorm'}[precipOf(code)] || 'Mixed';
+}
+function heatIndex(T, R) {
+  if (T < 80) return T;
+  return -42.379 + 2.04901523*T + 10.14333127*R - 0.22475541*T*R - 0.00683783*T*T - 0.05481717*R*R
+    + 0.00122874*T*T*R + 0.00085282*T*R*R - 0.00000199*T*T*R*R;
+}
+function windChill(T, W) {
+  if (T > 50 || W < 3) return T;
+  return 35.74 + 0.6215*T - 35.75*Math.pow(W, 0.16) + 0.4275*T*Math.pow(W, 0.16);
+}
+const feelsLike = o => o.temp > 70 ? heatIndex(o.temp, o.rh) : o.temp < 50 ? windChill(o.temp, o.wind) : o.temp;
+
+function tempScore(e) {
+  if (e > 65) return pick(e, [[70, 9], [75, 7.5], [80, 5.5], [87, 3.5], [93, 2]], 1);
+  if (e >= 52) return 10;
+  return e >= 48 ? 9 : e >= 42 ? 8 : e >= 36 ? 6.5 : e >= 30 ? 5 : e >= 22 ? 3 : e >= 14 ? 1.5 : 1;
+}
+const dewScore = d => pick(d, [[54, 10], [58, 7.5], [62, 5.5], [66, 3.5], [70, 2]], 1);
+function sunScore(h, cloudy, m) {
+  if (cloudy) return 8;
+  if (h <= 7 && (m === 12 || m === 1)) return 6;
+  if (h <= 7 && (m === 11 || m === 2)) return 7;
+  if (h < 6 || h >= 20) return 10;
+  if (h < 7 || h >= 19) return 9;
+  if (h < 8 || h >= 18) return 7.5;
+  if (h < 9 || h >= 17) return 6;
+  if (h < 10 || h >= 16) return 5;
+  if (h < 11 || h >= 15) return 4;
+  return 3;
+}
+function windScore(W, T) {
+  if (T > 70) return W < 2 ? 5 : W < 8 ? 8 : W < 15 ? 9 : 7;
+  return W < 5 ? 10 : W < 10 ? 8 : W < 15 ? 6 : W < 20 ? 4 : 2;
+}
+function skyScore(T, p, m) {
+  let s = 7;
+  if (p === 'ice') s = 1;
+  else if (p === 'thunder') s = 2;
+  else if (p === 'snow') s = T < 28 ? 2 : 3;
+  else if (p === 'rain') s = T > 65 ? 7.5 : T > 55 ? 5.5 : T > 45 ? 3.5 : 2;
+  const winter = m === 12 || m <= 2;
+  if (winter && T < 32) s = Math.min(s, 4);
+  else if (winter && T < 38) s = Math.min(s, 6);
+  if ((m === 11 || m === 3) && T < 32) s = Math.min(s, 5);
+  if ((m === 12 || m === 1) && T < 35) s = Math.max(1, s - 1);
+  return s;
+}
+// How temperature and dew point feel together.
+function effortScore(T, d) {
+  if (T < 45) return 10;
+  if (T < 55) return pick(d, [[50, 10], [55, 9], [60, 8]], 7);
+  if (T <= 65) return pick(d, [[50, 10], [54, 9], [58, 8], [62, 7]], 5.5);
+  if (T <= 72) return pick(d, [[50, 9], [54, 8], [58, 6.5], [62, 5], [66, 3]], 2);
+  if (T <= 80) return pick(d, [[50, 8], [54, 6.5], [58, 5], [62, 3.5], [66, 2]], 1);
+  return pick(d, [[54, 5], [60, 3], [65, 2]], 1);
+}
+// Conditions bad enough to cap the score whatever else is true.
+function hazard(o, chill) {
+  if (o.precip === 'ice') return [1, 'Freezing rain. Footing is dangerous.'];
+  if (o.precip === 'thunder') return [1, 'Thunderstorm. Don’t run outside.'];
+  if (chill <= 15) return [3, 'Wind chill of 15° or below.'];
+  if (o.precip === 'rain' && o.temp < 50) return [3, 'Cold rain. Hypothermia risk.'];
+  if (o.precip === 'snow' && o.temp < 50) return [3, 'Snow. Poor footing.'];
+  if (o.dew >= 65 && o.temp >= 80) return [3, 'High heat and humidity. Hard to cool down.'];
+  return null;
+}
+// o: {temp, dew, rh, wind, hour, month, cloudy, precip}
+function comfort(o) {
+  const chill = windChill(o.temp, o.wind), e = o.temp > 70 ? heatIndex(o.temp, o.rh) : o.temp < 50 ? chill : o.temp;
+  let s = effortScore(o.temp, o.dew)*.25 + dewScore(o.dew)*.15 + tempScore(e)*.15
+    + sunScore(o.hour, o.cloudy, o.month)*.15 + windScore(o.wind, o.temp)*.10 + skyScore(o.temp, o.precip, o.month)*.20;
+  s = Math.max(1, Math.min(10, s));
+  const h = hazard(o, chill);
+  if (h) s = Math.min(s, h[0]);
+  return {score: Math.round(s*10)/10, warn: h ? h[1] : ''};
+}
+
+const WINDOWS = [
+  {name: 'early morning', time: '5–8am', hours: [5, 6, 7]},
+  {name: 'mid-morning', time: '8–11am', hours: [8, 9, 10]},
+  {name: 'midday', time: '11am–2pm', hours: [11, 12, 13]},
+  {name: 'afternoon', time: '2–5pm', hours: [14, 15, 16]},
+  {name: 'evening', time: '5–9pm', hours: [17, 18, 19, 20]}
+];
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+// Best window in a day's hourly list. Hours before `from` are already gone.
+function bestWindow(hours, from = 0) {
+  let best = null;
+  for (const w of WINDOWS) {
+    const hs = hours.filter(h => w.hours.includes(h.hour) && h.hour >= from);
+    if (!hs.length) continue;
+    const avg = mean(hs.map(h => h.score));
+    if (!best || avg > best.avg) best = {...w, avg, score: Math.round(avg*10)/10, temp: Math.round(mean(hs.map(h => h.temp))),
+      wind: Math.round(mean(hs.map(h => h.wind))), sky: hs[Math.floor(hs.length/2)].sky, warn: (hs.find(h => h.warn) || {}).warn || ''};
+  }
+  return best;
+}
+
+// Long run distance by 6am dew point. Below 70° time on feet is held; above it, time is cut.
+function dewDistance(mi, dew) {
+  const ratio = dew < 55 ? 1 : dew < 60 ? .98 : dew < 65 ? .95 : dew < 70 ? .89 : dew < 73 ? .72 : .44;
+  return Math.round(mi*ratio*2)/2;
+}
+
+// Fuel. body is {lb, inches, age}, entered on the phone and never kept in this code.
+// Without it the loading and long run days are still known, but not the calories.
+function fuelWeek(runs, lifts, body) {
+  const b = body || {lb: 0, inches: 0, age: 0}, kg = b.lb*0.45359237, base = (10*kg + 6.25*b.inches*2.54 - 5*b.age + 5)*1.2;
+  const mi = d => runs[d] ? runs[d].mi : 0, raw = {}, cal = {};
+  let long = null;
+  for (const d of DAYS) {
+    raw[d] = base + 0.9*kg*1.609344*mi(d) + (lifts[d] ? 150 : 0);
+    if (mi(d) > (long ? mi(long) : 0)) long = d;
+  }
+  if (!long) return null;
+  const load = DAYS[(DAYS.indexOf(long) + 6) % 7];
+  if (!body) return {long, load, cal: null};
+  const shift = .15*(raw[long] - base);
+  const band = mean(DAYS.filter(d => d !== long && d !== load).map(d => raw[d]));
+  for (const d of DAYS) cal[d] = Math.max(2200, d === long ? raw[long] - shift : d === load ? raw[load] + shift : band);
+  return {long, load, cal};
+}
+
+// APP. State, screens, editing.
+
+const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const PLACES = [
+  {name: 'Marblehead', lat: 42.5002, lon: -70.8591},
+  {name: 'Boston', lat: 42.3601, lon: -71.0512},
+  {name: 'Plymouth NH', lat: 43.7573, lon: -71.6884}
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const num = n => String(Math.round(n*100)/100);
+
+// ── Dates: plain YYYY-MM-DD strings, so no time zone can shift them ──
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const addDays = (s, n) => new Date(Date.parse(s + 'T12:00Z') + n*864e5).toISOString().slice(0, 10);
+const dayIdx = s => (new Date(s + 'T12:00Z').getUTCDay() + 6) % 7;
+const monday = s => addDays(s, -dayIdx(s));
+const show = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+
+// ── Saved data ──
+// done:    {date: {run, lift}}
+// edits:   {monday: {runs, base}}   base is the plan as it was when the edit was made
+// body:    {lb, inches, age} or null, for calorie targets
+// weights: {exercise: [{date, sets} | {week, one}]}   `one` is a single number from the old app
+const KEY = 'longrun-1', WX = 'longrun-weather';
+let S = {done: {}, edits: {}, weights: {}, place: 0, body: null};
+let saveFailed = false;
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; } catch (e) { saveFailed = true; }
+  $('#problem').hidden = !saveFailed;
+}
+const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s);
+const cleanNum = v => { const m = String(v == null ? '' : v).replace(',', '.').match(/\d*\.?\d*/); return m && /\d/.test(m[0]) ? m[0] : ''; };
+function cleanRun(r) {
+  const mi = Number(obj(r).mi);
+  if (!(mi > 0 && mi < 200)) return null;
+  const o = {mi};
+  if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
+  if (Number(r.strides) > 0) o.strides = Number(r.strides);
+  if (typeof r.effort === 'string') o.effort = r.effort;
+  if (r.long) o.long = true;
+  return o;
+}
+// One fixed text form of a week's runs, for telling whether two weeks are the same.
+const sign = runs => JSON.stringify(DAYS.map(d => cleanRun(runs[d])));
+function cleanBody(v) {
+  const lb = Number(obj(v).lb), inches = Number(obj(v).inches), age = Number(obj(v).age);
+  return lb >= 60 && lb <= 600 && inches >= 36 && inches <= 96 && age >= 13 && age <= 110 ? {lb, inches, age} : null;
+}
+// Everything loaded or restored passes through here, so a damaged file cannot break the app.
+function clean(d) {
+  d = obj(d);
+  const out = {done: {}, edits: {}, weights: {}, place: PLACES[d.place] ? Number(d.place) : 0, body: cleanBody(d.body)};
+  for (const [k, v] of Object.entries(obj(d.done))) if (isDate(k)) {
+    const c = {}; if (obj(v).run) c.run = true; if (obj(v).lift) c.lift = true;
+    if (c.run || c.lift) out.done[k] = c;
+  }
+  for (const [k, v] of Object.entries(obj(d.edits))) if (isDate(k) && v && v.runs) {
+    const runs = {}; for (const day of DAYS) { const r = cleanRun(v.runs[day]); if (r) runs[day] = r; }
+    out.edits[k] = {runs, base: String(v.base || '')};
+  }
+  for (const [k, v] of Object.entries(obj(d.weights))) if (/^\w+$/.test(k) && Array.isArray(v)) {
+    const list = v.map(e => isDate(obj(e).date) && Array.isArray(e.sets) ? {date: e.date, sets: e.sets.map(cleanNum)}
+      : isDate(obj(e).week) && cleanNum(e.one) ? {week: e.week, one: cleanNum(e.one)} : null).filter(Boolean);
+    if (list.length) out.weights[k] = list;
+  }
+  return out;
+}
+
+// ── First launch: bring data over from the previous app (left in place, not deleted) ──
+function migrate() {
+  const old = k => obj(read('r26_' + k)), at = i => addDays('2026-03-02', i*7);
+  const ok = i => /^\d+$/.test(i), recent = addDays(monday(today()), -14);
+  const out = {done: {}, edits: {}, weights: {}, place: 0};
+  for (const [src, field] of [[old('completed'), 'run'], [old('strDone'), 'lift']])
+    for (const i in src) if (ok(i) && at(i) >= recent) DAYS.forEach((d, n) => {
+      if (obj(src[i])[d]) { const k = addDays(at(i), n); (out.done[k] = out.done[k] || {})[field] = true; }
+    });
+  const locked = old('locked'), over = old('overrides');
+  for (const i of new Set([...Object.keys(locked), ...Object.keys(over)])) {
+    if (!ok(i) || at(i) < recent || !PLAN[at(i)]) continue;
+    const plan = PLAN[at(i)].runs, vals = {...obj(locked[i]), ...obj(over[i])}, runs = clone(plan);
+    const changed = DAYS.filter(d => d in vals && Number(vals[d] || 0) !== (plan[d] ? plan[d].mi : 0));
+    const spare = changed.filter(d => plan[d]);          // planned runs that are no longer where they were
+    for (const d of changed) delete runs[d];
+    const later = [];
+    for (const d of changed) {
+      const mi = Number(vals[d]);
+      if (!(mi > 0)) continue;
+      const from = spare.findIndex(x => plan[x].mi === mi);   // same distance on another day: it was moved
+      if (from >= 0) runs[d] = clone(plan[spare.splice(from, 1)[0]]); else later.push([d, mi]);
+    }
+    for (const [d, mi] of later) runs[d] = {...(spare.includes(d) ? clone(plan[d]) : {}), mi};
+    if (changed.length) out.edits[at(i)] = {runs, base: sign(plan)};
+  }
+  const w = old('strWeights');
+  for (const id in w) for (const i in obj(w[id])) if (ok(i) && cleanNum(w[id][i]))
+    (out.weights[id] = out.weights[id] || []).push({week: at(i), one: cleanNum(w[id][i])});
+  return out;
+}
+
+// ── Weeks ──
+function week(start) {
+  const p = PLAN[start] || {label: '', lifts: {}, runs: {}}, e = S.edits[start];
+  return {start, label: p.label, deload: p.deload, lifts: p.lifts, plan: p.runs, runs: e ? e.runs : p.runs,
+    edited: !!e, changed: !!e && e.base !== sign(p.runs)};
+}
+const total = w => Math.round(DAYS.reduce((t, d) => t + (w.runs[d] ? w.runs[d].mi : 0), 0)*10)/10;
+const isDone = (date, what) => !!(S.done[date] && S.done[date][what]);
+const doneMiles = w => Math.round(DAYS.reduce((t, d, i) => t + (w.runs[d] && isDone(addDays(w.start, i), 'run') ? w.runs[d].mi : 0), 0)*10)/10;
+function session(date) {
+  const w = week(monday(date)), l = LIFTS[w.lifts[DAYS[dayIdx(date)]]];
+  if (!l || !w.deload) return l;
+  return {title: l.title + ', deload', mins: Math.round(l.mins*.6), ex: l.ex.map(e => ({...e, sets: Math.max(2, Math.ceil(e.sets/2))}))};
+}
+// What the run is, in words. Push segments follow the distance if it was edited.
+function detail(r) {
+  if (r.push) {
+    const [a, b] = r.push, cool = Math.round((r.mi - a - b)*10)/10;
+    return cool >= 0 ? `${num(a)} easy, ${num(b)} push${cool ? `, ${num(cool)} easy` : ''}` : `${num(b)} push, shortened run`;
+  }
+  return r.strides ? `${r.strides} × 20s strides` : r.long ? 'Long run' : 'Easy';
+}
+
+// ── Editing ──
+let undoState = null, undoTimer = 0;
+function change(message, fn) {
+  undoState = JSON.stringify({edits: S.edits, done: S.done});
+  fn(); save(); render(); toast(message, true);
+}
+function toast(message, undo) {
+  clearTimeout(undoTimer);
+  // Inside the open sheet if there is one: a modal dialog blocks everything behind it.
+  (sheet.open ? sheet : document.body).append($('#toast'));
+  $('#toast').innerHTML = `<span>${esc(message)}</span>${undo ? '<button data-do="undo">Undo</button>' : ''}`;
+  $('#toast').hidden = false;
+  undoTimer = setTimeout(() => { $('#toast').hidden = true; }, 7000);
+}
+function setRuns(start, runs) {
+  const plan = week(start).plan;
+  if (sign(runs) === sign(plan)) delete S.edits[start];
+  else S.edits[start] = {runs, base: S.edits[start] ? S.edits[start].base : sign(plan)};
+}
+function moveRun(from, to) {
+  const start = monday(from), runs = clone(week(start).runs), a = DAYS[dayIdx(from)], b = DAYS[dayIdx(to)];
+  const swapped = !!runs[b], ra = runs[a], rb = runs[b], da = isDone(from, 'run'), db = isDone(to, 'run');
+  change(swapped ? `Swapped ${SHORT[dayIdx(from)]} and ${SHORT[dayIdx(to)]}` : `Moved to ${LONG[dayIdx(to)]}`, () => {
+    runs[b] = ra; if (rb) runs[a] = rb; else delete runs[a];
+    setRuns(start, runs); setDone(to, 'run', da); setDone(from, 'run', db);
+  });
+}
+function setDone(date, what, on) {
+  const d = {...S.done[date]};
+  if (on) d[what] = true; else delete d[what];
+  if (d.run || d.lift) S.done[date] = d; else delete S.done[date];
+}
+function setMiles(date, mi, message) {
+  const start = monday(date), d = DAYS[dayIdx(date)], runs = clone(week(start).runs);
+  change(message || `${SHORT[dayIdx(date)]} is now ${num(mi)} mi`, () => {
+    if (mi > 0) runs[d] = {...runs[d], mi}; else { delete runs[d]; setDone(date, 'run', false); }
+    setRuns(start, runs);
+  });
+}
+
+// ── Weights ──
+const entry = (id, date) => (S.weights[id] || []).find(e => e.date === date);
+function lastTime(id, date) {
+  let best = null;
+  for (const e of S.weights[id] || []) {
+    const at = e.date || e.week;
+    if ((e.date ? at < date : at <= date) && (e.one || e.sets.some(Boolean)) && (!best || at >= (best.date || best.week))) best = e;
+  }
+  return best;
+}
+function setWeight(id, date, i, sets, value) {
+  const list = S.weights[id] = S.weights[id] || [];
+  let e = entry(id, date);
+  if (!e) list.push(e = {date, sets: []});
+  while (e.sets.length < sets) e.sets.push('');
+  e.sets[i] = cleanNum(value);
+  if (!e.sets.some(Boolean)) list.splice(list.indexOf(e), 1);
+  if (!list.length) delete S.weights[id];
+  save();
+}
+const lastText = e => e.one ? `Week of ${show(e.week)}: ${esc(e.one)} lb` : `${show(e.date)}: ${e.sets.map(s => esc(s) || '–').join(', ')} lb`;
+const guide = (e, i) => !e ? '' : e.one || e.sets[i] || e.sets.filter(Boolean).pop() || '';
+
+// ── Weather ──
+let wx = {}, loading = {}, failed = {};
+function parseWeather(j) {
+  const obs = (h, i, time) => {
+    const code = i == null ? h.weather_code : h.weather_code[i], g = k => Math.round(i == null ? h[k] : h[k][i]);
+    const o = {date: time.slice(0, 10), hour: +time.slice(11, 13), month: +time.slice(5, 7), temp: g('temperature_2m'), dew: g('dew_point_2m'),
+      rh: g('relative_humidity_2m'), wind: g('wind_speed_10m'), cloudy: code >= 2, precip: precipOf(code), sky: skyLabel(code)};
+    return {...o, ...comfort(o), feels: Math.round(feelsLike(o))};
+  };
+  return {at: Date.now(), now: obs(j.current, null, j.current.time), hours: j.hourly.time.map((t, i) => obs(j.hourly, i, t))};
+}
+async function loadWeather(force) {
+  const p = S.place;
+  if (loading[p] || (!force && wx[p] && Date.now() - wx[p].at < 30*6e4)) return;
+  loading[p] = true; if (force) refreshWeather();
+  const fields = 'temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,weather_code';
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${PLACES[p].lat}&longitude=${PLACES[p].lon}&current=${fields}&hourly=${fields}`
+      + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=7');
+    if (!r.ok) throw new Error(r.status);
+    wx[p] = parseWeather(await r.json()); failed[p] = false;
+    try { localStorage.setItem(WX, JSON.stringify(wx)); } catch (e) { /* only a cache */ }
+  } catch (e) { failed[p] = true; }
+  loading[p] = false; refreshWeather();
+}
+// Never redraw while something is being typed.
+const refreshWeather = () => { if (!route().startsWith('lift/') && !document.activeElement.matches('#main input')) render(); };
+const hoursOn = date => wx[S.place] ? wx[S.place].hours.filter(h => h.date === date) : [];
+const best = date => bestWindow(hoursOn(date), date === today() ? new Date().getHours() : 0);
+const age = () => { const m = Math.round((Date.now() - wx[S.place].at)/6e4); return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m/60)} hr ago` : `${Math.round(m/1440)} days ago`; };
+function dewAdvice(date, r) {
+  if (!r.long) return '';
+  const at = d => { const h = hoursOn(d).find(x => x.hour === 6); return h && h.dew; };
+  const dew = at(date), mi = dew == null ? r.mi : dewDistance(r.mi, dew);
+  if (mi === r.mi) return '';
+  const next = addDays(date, 1), nd = at(next), alt = nd == null || dayIdx(date) === 6 ? 0 : dewDistance(r.mi, nd);
+  return `Dew point ${dew}°: run ${num(mi)} mi instead of ${num(r.mi)}.${dew >= 70 ? ' Above 70° you can’t cool down, so keep it short.' : ''}${alt > mi ? ` ${LONG[dayIdx(next)]} would allow ${num(alt)}.` : ''}`;
+}
+
+// ── Pieces of screens ──
+const tick = (date, what, label) => `<button class="tick" data-do="tick" data-date="${date}" data-what="${what}" aria-pressed="${isDone(date, what)}" aria-label="${esc(label)} done"><span>✓</span></button>`;
+const cals = (f, d) => f && f.cal ? (Math.round(f.cal[d]/50)*50).toLocaleString('en-US') + ' cal' : '';
+function fuelNote(f, d) {
+  const s = [cals(f, d), d === f.load ? 'loading day: carbs, low fat and fiber' : d === f.long ? 'eat more than usual' : ''].filter(Boolean).join(', ');
+  return s[0] ? s[0].toUpperCase() + s.slice(1) : '';
+}
+function rows(w, i, ticks) {
+  const d = DAYS[i], date = addDays(w.start, i), r = w.runs[d], l = session(date), b = ticks && r ? best(date) : null, f = fuelWeek(w.runs, w.lifts, S.body);
+  const name = `<b class="day">${SHORT[i]}</b>`, extra = f && (d === f.load || d === f.long) ? (f.cal ? ', ' + cals(f, d) : d === f.load ? ', loading day' : '') : '';
+  const dew = r ? dewAdvice(date, r) : '';
+  let h = '';
+  if (r || !l) h += `<div class="row${r && l ? ' joined' : ''}"><button class="main" data-do="open" data-date="${date}">${name}<span class="grow"><span class="${r ? 'what' : 'what dim'}">${r ? num(r.mi) + ' mi' : 'Rest'}</span>`
+    + (r ? `<span class="sub">${esc(detail(r))}${extra}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
+    + `</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${r && ticks ? tick(date, 'run', LONG[i] + ' run') : ''}</div>`;
+  if (l) h += `<div class="row"><a class="main" href="#lift/${date}">${r ? '<b class="day"></b>' : name}<span class="grow"><span class="what lift">${esc(l.title)} ›</span>`
+    + (r ? '' : `<span class="sub">${l.mins} min${extra}</span>`) + `</span></a>${ticks ? tick(date, 'lift', LONG[i] + ' lift') : ''}</div>`;
+  return h;
+}
+const notice = w => (w.changed ? `<div class="notice"><p><b>The plan changed for this week.</b> You’re seeing your own edits.</p><div><button data-do="keep" data-week="${w.start}">Keep mine</button><button data-do="reset" data-week="${w.start}">Use new plan</button></div></div>`
+  : w.edited ? `<div class="notice slim"><p>You’ve changed this week.</p><button data-do="reset" data-week="${w.start}">Back to plan</button></div>` : '');
+
+// ── This Week ──
+function conditions() {
+  const b = best(today());
+  let t, sub = PLACES[S.place].name;
+  if (b) { t = `Best: ${b.name}, ${b.time}`; sub = `${b.temp}°, ${b.sky.toLowerCase()}, wind ${b.wind} mph`; }
+  else if (wx[S.place] && hoursOn(today()).length) t = 'No daytime hours left today';
+  else t = failed[S.place] ? 'Weather couldn’t load' : 'Loading weather…';
+  const old = wx[S.place] && Date.now() - wx[S.place].at > 36e5*3 ? `<span class="sub warn">Updated ${age()}</span>` : '';
+  return `<a class="cond" href="#weather"><span class="grow"><b>${esc(t)}</b><span class="sub">${esc(sub)}</span>${b ? `<span class="sub">${PLACES[S.place].name}</span>` : ''}${b && b.warn ? `<span class="sub warn">${esc(b.warn)}</span>` : ''}${old}</span>${b ? `<span class="big-score">${b.score.toFixed(1)}</span>` : ''}<span class="dim">›</span></a>`;
+}
+function weekScreen() {
+  const t = today(), i = dayIdx(t), w = week(monday(t)), d = DAYS[i], r = w.runs[d], l = session(t), f = fuelWeek(w.runs, w.lifts, S.body);
+  const max = Math.max(8, ...DAYS.map(x => w.runs[x] ? w.runs[x].mi : 0)), dew = r ? dewAdvice(t, r) : '';
+  const bars = DAYS.map((x, n) => { const m = w.runs[x] ? w.runs[x].mi : 0, dt = addDays(w.start, n);
+    return `<button class="bar${n === i ? ' now' : ''}${isDone(dt, 'run') ? ' did' : ''}" data-do="open" data-date="${dt}" aria-label="${LONG[n]}, ${m ? num(m) + ' miles' : 'no run'}${w.lifts[x] ? ', lift day' : ''}"><span>${m ? num(m) : '–'}</span><i style="height:${m ? Math.round(m/max*76) : 3}px"></i><span>${SHORT[n][0]}</span><em${w.lifts[x] ? ' class="on"' : ''}></em></button>`; }).join('');
+  const past = DAYS.slice(0, i).map((_, n) => rows(w, n, true)).join(''), rest = DAYS.slice(i + 1).map((_, n) => rows(w, i + 1 + n, true)).join('');
+  return `<header class="top"><h1>${LONG[i].slice(0, 3)}, ${show(t)}</h1><button data-do="open" data-date="${t}">${r ? 'Move or edit' : 'Add a run'}</button></header>
+    <div class="hero"><div class="huge${r ? '' : ' word'}">${r ? `${num(r.mi)}<small>mi</small>` : l ? 'No run' : 'Rest'}</div>${r ? tick(t, 'run', 'Today’s run') : ''}</div>
+    ${r ? `<p class="lead">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p>` : ''}${dew ? `<p class="advice">${esc(dew)}</p>` : ''}
+    ${l ? `<div class="row todaylift"><a class="main" href="#lift/${t}"><span class="grow"><span class="what lift">${esc(l.title)} ›</span><span class="sub">${l.ex.length} exercises, ${l.mins} min</span></span></a>${tick(t, 'lift', 'Today’s lift')}</div>` : ''}
+    ${conditions()}${f && fuelNote(f, d) ? `<p class="fuel">${fuelNote(f, d)}</p>` : ''}${f && !f.cal ? '<a class="setup" href="#plan" data-do="setup">Set up calorie targets ›</a>' : ''}
+    <div class="bars">${bars}</div>
+    <div class="legend"><span>${num(doneMiles(w))} of ${num(total(w))} mi done</span><span><em></em> lift day</span></div>
+    ${notice(w)}<section>${rest}</section>${past ? `<h2>Earlier this week</h2><section>${past}</section>` : ''}`;
+}
+
+// ── Plan ──
+let openWeek = '', showPast = false;
+function planScreen() {
+  const now = monday(today()), starts = Object.keys(PLAN).filter(s => s >= addDays(now, -14)).sort();
+  if (!starts.includes(now)) starts.push(now);
+  starts.sort();
+  const item = s => {
+    const w = week(s), mi = total(w), n = DAYS.filter(d => w.lifts[d]).length, long = Math.max(0, ...DAYS.map(d => w.runs[d] ? w.runs[d].mi : 0)), on = openWeek === s;
+    const tag = [s === now ? 'This week' : '', w.label, mi && n ? n + ' lifts' : '', w.changed ? 'plan changed' : w.edited ? 'edited' : ''].filter(Boolean).join(', ');
+    return `<div class="wk"><button class="main" data-do="week" data-week="${s}" aria-expanded="${on}"><span class="grow"><span class="what">${show(s)}</span><span class="sub${w.changed ? ' warn' : ''}">${esc(tag || (mi ? '' : 'Runs not planned yet'))}</span></span><span class="miles">${mi ? `<b>${num(mi)} mi</b><span class="sub">long run ${num(long)}</span>` : `<span class="sub">${n ? n + ' lifts' : 'Nothing planned'}</span>`}</span></button>${on ? `<div class="days">${notice(w)}${DAYS.map((_, i) => rows(w, i, s < now)).join('')}</div>` : ''}</div>`;
+  };
+  const past = starts.filter(s => s < now), rest = starts.filter(s => s >= now);
+  return `<header class="top"><h1>Plan</h1>${past.length ? `<button data-do="past" aria-expanded="${showPast}">${showPast ? 'Hide' : 'Show'} last two weeks</button>` : ''}</header>
+    ${showPast ? past.map(item).join('') + '<div class="divide"></div>' : ''}${rest.map(item).join('')}
+    <h2>Links</h2>${LINKS.map(([n, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${n}<span class="dim">›</span></a>`).join('')}
+    <h2 id="body">Calorie targets</h2><p class="dim">These stay on this phone. Fill in all four to see daily calories.</p>
+    <div class="sets body">${[['lb', 'Weight, lb', S.body && S.body.lb], ['ft', 'Height, ft', S.body && Math.floor(S.body.inches/12)], ['in', 'in', S.body && num(S.body.inches % 12)], ['age', 'Age', S.body && S.body.age]]
+      .map(([k, n, v]) => `<label>${n}<input type="text" inputmode="decimal" autocomplete="off" maxlength="5" data-body="${k}" value="${v == null ? '' : esc(v)}"></label>`).join('')}</div><p class="sub" id="bodynote" role="status"></p>
+    <h2>Your data</h2><p class="dim">Weights, check-offs and edits are saved only on this phone.</p>
+    <div class="pair"><button data-do="backup">Back up</button><label class="btn">Restore<input type="file" id="restore" accept=".json,application/json"></label></div>`;
+}
+
+// ── Workout ──
+function liftScreen(date) {
+  const l = isDate(date) && session(date);
+  if (!l) return '<header class="top"><a href="#week">‹ This Week</a></header><h1>No lift on this day</h1>';
+  return `<header class="top"><a href="#week" data-do="back">‹ Back</a></header><h1>${esc(l.title)}</h1><p class="dim">${LONG[dayIdx(date)]}, ${show(date)}. ${l.ex.length} exercises, about ${l.mins} min</p>
+    ${l.ex.map(e => {
+      const last = e.bw ? null : lastTime(e.id, date), mine = entry(e.id, date);
+      return `<div class="ex" data-ex="${e.id}" data-sets="${e.sets}"><div class="exhead"><h3>${esc(e.name)}</h3><b>${e.sets} × ${esc(e.reps)}</b></div>${e.note ? `<p class="sub">${esc(e.note)}</p>` : ''}`
+        + (e.bw ? '' : `<div class="last"><span>${last ? lastText(last) : 'No weights logged yet'}</span>${last ? '<button data-do="same">Use these</button>' : ''}</div><div class="sets">`
+          + Array.from({length: e.sets}, (_, i) => `<label>Set ${i + 1}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="${esc(e.name)}, set ${i + 1}, pounds" data-i="${i}" placeholder="${esc(guide(last, i))}" value="${esc(mine ? mine.sets[i] || '' : '')}"></label>`).join('') + '</div>') + '</div>';
+    }).join('')}
+    <button class="finish" data-do="finish" data-date="${date}" aria-pressed="${isDone(date, 'lift')}">${isDone(date, 'lift') ? '✓ Lift done' : 'Mark lift done'}</button>`;
+}
+
+// ── Weather screen ──
+function chart(date) {
+  const hs = hoursOn(date).filter(h => h.hour >= 5 && h.hour <= 20), t = new Date().getHours();
+  return `<div class="hours">${hs.map(h => `<div class="${date === today() && h.hour < t ? 'gone' : ''}"><i class="${h.score < 5.5 ? 'low' : ''}" style="height:${h.score*7}px"></i><span>${h.hour % 3 === 2 ? (h.hour > 12 ? h.hour - 12 + 'p' : h.hour + 'a') : ''}</span></div>`).join('')}</div>`;
+}
+let openDay = '';
+function weatherScreen() {
+  const w = wx[S.place], places = `<div class="places">${PLACES.map((p, i) => `<button data-do="place" data-i="${i}" aria-pressed="${i === S.place}">${p.name}</button>`).join('')}</div>`;
+  const head = `<header class="top"><a href="#week" data-do="back">‹ Back</a><button data-do="refresh"${loading[S.place] ? ' disabled' : ''}>${loading[S.place] ? 'Updating…' : 'Refresh'}</button></header><h1>Weather</h1>${places}`;
+  const err = failed[S.place] ? '<div class="notice"><p>The weather couldn’t be updated. Check your connection, then tap Refresh.</p></div>' : '';
+  if (!w) return head + (err || '<p class="dim">Loading weather…</p>');
+  const n = w.now, days = [...new Set(w.hours.map(h => h.date))].filter(d => d >= today());
+  return head + err + `<div class="nowwx"><div><span class="huge">${n.temp}°</span></div><p><b>${n.sky}, feels like ${n.feels}°</b><br>Dew point ${n.dew}°, humidity ${n.rh}%<br>Wind ${n.wind} mph</p></div>
+    <p class="lead">Running comfort: ${n.score.toFixed(1)} out of 10</p>${n.warn ? `<p class="advice">${esc(n.warn)}</p>` : ''}<p class="dim">Updated ${age()}</p>
+    <h2>Next 7 days</h2>${days.map(d => { const b = best(d), on = openDay ? openDay === d : d === today(), ts = hoursOn(d).map(h => h.temp);
+      return `<div class="wk"><button class="main" data-do="wxday" data-date="${d}" aria-expanded="${on}"><b class="day">${d === today() ? 'Today' : SHORT[dayIdx(d)]}</b><span class="grow"><span class="what">${b ? b.name[0].toUpperCase() + b.name.slice(1) + `, ${b.temp}°` : 'No daytime hours left'}</span><span class="sub">${b ? `${b.sky}, ` : ''}low ${Math.min(...ts)}°, high ${Math.max(...ts)}°</span>${b && b.warn ? `<span class="sub warn">${esc(b.warn)}</span>` : ''}</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${on ? chart(d) : ''}</div>`; }).join('')}
+    <p class="dim small">The time shown is each day’s best running window. Taller bars are more comfortable hours.</p>`;
+}
+
+// ── Day sheet: move or edit ──
+const sheet = $('#sheet');
+let sheetDate = '';
+function drawSheet() {
+  const date = sheetDate, i = dayIdx(date), start = monday(date), w = week(start), r = w.runs[DAYS[i]];
+  $('#sheetbody').innerHTML = `<header class="top"><h2 id="sheettitle">${LONG[i]}, ${show(date)}</h2><button data-do="close">Done</button></header>`
+    + (r ? `<div class="stepper"><button data-do="less" aria-label="Half a mile less"${r.mi <= .5 ? ' disabled' : ''}>−</button><b>${num(r.mi)} mi</b><button data-do="more" aria-label="Half a mile more">+</button></div>
+      <p class="mid">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p><h3>Move to</h3>
+      <div class="move">${DAYS.map((d, n) => `<button data-do="move" data-to="${addDays(start, n)}"${n === i ? ' disabled' : ''} aria-label="${LONG[n]}${w.runs[d] ? ', swaps with ' + num(w.runs[d].mi) + ' miles' : ''}">${SHORT[n]}<span>${w.runs[d] ? num(w.runs[d].mi) : '–'}</span></button>`).join('')}</div>
+      <p class="mid dim small">Moving to a day that has a run swaps the two.</p><button class="wide red" data-do="remove">Remove this run</button>`
+      : `<p class="mid">No run planned.</p><button class="wide" data-do="add">Add a 3 mile run</button>`);
+}
+
+// ── Navigation ──
+const route = () => location.hash.slice(1) || 'week';
+let drawn = '';
+function render() {
+  const r = route(), main = $('#main');
+  main.innerHTML = r === 'plan' ? planScreen() : r === 'weather' ? weatherScreen() : r.startsWith('lift/') ? liftScreen(r.slice(5)) : weekScreen();
+  document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + r || (a.hash === '#week' && r !== 'plan'); a.toggleAttribute('aria-current', on); });
+  if (drawn !== r) { scrollTo(0, 0); drawn = r; }
+}
+const ACTIONS = {
+  tick(b) { setDone(b.dataset.date, b.dataset.what, !isDone(b.dataset.date, b.dataset.what)); save(); render(); },
+  finish(b) { const on = !isDone(b.dataset.date, 'lift'); setDone(b.dataset.date, 'lift', on); save(); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Lift done' : 'Mark lift done'; },
+  open(b) { sheetDate = b.dataset.date; drawSheet(); sheet.showModal(); },
+  close() { sheet.close(); },
+  less() { step(-.5); }, more() { step(.5); },
+  add() { setMiles(sheetDate, 3, 'Added 3 mi'); drawSheet(); },
+  remove() { sheet.close(); setMiles(sheetDate, 0, 'Run removed'); },
+  move(b) { sheet.close(); moveRun(sheetDate, b.dataset.to); },
+  undo() { Object.assign(S, JSON.parse(undoState)); save(); render(); $('#toast').hidden = true; if (sheet.open) drawSheet(); },
+  reset(b) { change('Back to the plan', () => { delete S.edits[b.dataset.week]; }); },
+  keep(b) { S.edits[b.dataset.week].base = sign(week(b.dataset.week).plan); save(); render(); },
+  week(b) { openWeek = openWeek === b.dataset.week ? '' : b.dataset.week; render(); },
+  setup(b, e) { e.preventDefault(); location.hash = 'plan'; render(); $('#body').scrollIntoView(); },
+  past() { showPast = !showPast; render(); },
+  place(b) { S.place = +b.dataset.i; save(); render(); loadWeather(); },
+  refresh() { loadWeather(true); },
+  wxday(b) { openDay = b.getAttribute('aria-expanded') === 'true' ? 'none' : b.dataset.date; render(); },
+  back(b, e) { if (history.length > 1) { e.preventDefault(); history.back(); } },
+  same(b) {
+    const ex = b.closest('.ex');
+    ex.querySelectorAll('input').forEach((inp, i) => { inp.value = inp.placeholder; setWeight(ex.dataset.ex, route().slice(5), i, +ex.dataset.sets, inp.value); });
+  },
+  async backup() {
+    const name = `long-run-backup-${today()}.json`, text = JSON.stringify({app: 'longrun', saved: today(), data: S}, null, 1);
+    const file = new File([text], name, {type: 'application/json'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  }
+};
+function setBody() {
+  const box = k => cleanNum($(`[data-body=${k}]`).value), all = ['lb', 'ft', 'in', 'age'].map(box);
+  const full = all.every(Boolean), body = full ? cleanBody({lb: all[0], inches: all[1]*12 + Number(all[2]), age: all[3]}) : null;
+  if (body || all.every(v => !v)) { S.body = body; save(); }
+  $('#bodynote').textContent = body ? 'Saved' : full ? 'Check these numbers' : '';
+}
+function step(by) { const r = week(monday(sheetDate)).runs[DAYS[dayIdx(sheetDate)]]; setMiles(sheetDate, Math.max(.5, r.mi + by)); drawSheet(); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]');
+  if (b) ACTIONS[b.dataset.do](b, e); else if (e.target === sheet) sheet.close();
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.body) return setBody();
+  const ex = e.target.closest('.ex');
+  if (ex) setWeight(ex.dataset.ex, route().slice(5), +e.target.dataset.i, +ex.dataset.sets, e.target.value);
+});
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'restore' || !e.target.files[0]) return;
+  let j = null; try { j = JSON.parse(await e.target.files[0].text()); } catch (err) { /* handled below */ }
+  if (!j || j.app !== 'longrun') { toast('That isn’t a Long Run backup file'); return; }
+  if (!confirm(`Replace everything saved here with the backup from ${isDate(j.saved) ? show(j.saved) : 'this file'}?`)) { e.target.value = ''; return; }
+  S = clean(j.data); save(); render(); toast('Backup restored');
+});
+sheet.addEventListener('close', () => document.body.append($('#toast')));
+addEventListener('hashchange', render);
+
+// ── Start, and keep the day and weather current while the app stays open ──
+let shownDay = today();
+function wake() {
+  if (document.hidden) return;
+  if (shownDay !== today()) { shownDay = today(); refreshWeather(); }
+  loadWeather();
+}
+document.addEventListener('visibilitychange', wake);
+setInterval(wake, 6e4);
+
+const saved = read(KEY);
+S = clean(saved || migrate());
+const cutoff = addDays(monday(today()), -14);      // older runs live in Strava
+for (const k in S.done) if (k < cutoff) delete S.done[k];
+for (const k in S.edits) if (k < cutoff) delete S.edits[k];
+const cached = read(WX);
+if (cached) for (const k in cached) if (PLACES[k] && cached[k].hours && cached[k].now) wx[k] = cached[k];
+save();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+render();
+loadWeather();
+</script>
+</body>
+</html>
