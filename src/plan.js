@@ -1,11 +1,13 @@
 // THE PLAN. A plan change request edits this file and nothing else.
 //
 // Weeks are keyed by their Monday. Each day can have a run, a lift, or both.
-//   run(miles, {push:[warm,push,cool], strides:n, effort:'...', long:true})
+//   run(miles, {push:[warm,push,cool], strides:n, effort:'...', long:true, note:'...'})
+//   effort is how hard (RPE 6–7). note is any instruction for that one run, in plain words.
 //   lifts: day -> session name from LIFTS. deload:true halves the sets (never below 2).
 // Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
 
-const run = (mi, extra) => ({mi, ...extra});
+// A note remembers the distance it was written for, so the app can say so if the run is changed.
+const run = (mi, extra) => ({mi, ...extra, ...(extra && extra.note ? {noteFor: mi} : {})});
 
 const CORE_GYM = [
   {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
@@ -54,8 +56,8 @@ const LIFTS = {
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
 const hold = sun => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
-  wed: run(4, {strides: 6}),
-  thu: run(6, {strides: 6}),
+  wed: run(4),
+  thu: run(8, {strides: 6, note: 'At mile 6, then easy to the finish. Dry roads only.'}),
   sat: run(12, {long: true}),
   sun: run(4)}});
 const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
@@ -67,7 +69,9 @@ const PLAN = {
   '2026-12-14': {label: 'Conversion', lifts: lifts3('lowerB'), runs: {
     tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6}),
     thu: run(6, {strides: 6}), sat: run(16, {long: true}), sun: run(4)}},
-  '2026-12-21': hold('lowerB'),
+  '2026-12-21': {label: 'Winter hold', lifts: lifts3('lowerB'), runs: {
+    tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6}),
+    thu: run(6, {strides: 6}), sat: run(12, {long: true}), sun: run(4)}},
   '2026-12-28': hold('lowerB'),
   '2027-01-04': hold('lowerB'),
   '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {

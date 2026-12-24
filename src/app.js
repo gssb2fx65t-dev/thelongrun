@@ -47,6 +47,7 @@ function cleanRun(r) {
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
   if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
+  if (typeof r.note === 'string' && r.note) { o.note = r.note; o.noteFor = Number(r.noteFor) || mi; }
   return o;
 }
 // One fixed text form of a week's runs, for telling whether two weeks are the same.
@@ -129,6 +130,9 @@ function detail(r) {
   }
   return r.strides ? `${r.strides} × 20s strides` : r.long ? 'Long run' : 'Easy';
 }
+
+// An instruction for one run. Shown in full on the day and in the day sheet; the week list says it's there.
+const noteBox = r => !r.note ? '' : `<p class="advice">${esc(r.note)}${r.mi !== r.noteFor ? `<span class="sub">Written for ${num(r.noteFor)} mi.</span>` : ''}</p>`;
 
 // ── Editing ──
 let undoState = null, undoTimer = 0;
@@ -245,7 +249,7 @@ function rows(w, i, ticks) {
   const dew = r ? dewAdvice(date, r) : '';
   let h = '';
   if (r || !l) h += `<div class="row${r && l ? ' joined' : ''}"><button class="main" data-do="open" data-date="${date}">${name}<span class="grow"><span class="${r ? 'what' : 'what dim'}">${r ? num(r.mi) + ' mi' : 'Rest'}</span>`
-    + (r ? `<span class="sub">${esc(detail(r))}${extra}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
+    + (r ? `<span class="sub">${esc(detail(r))}${extra}${r.note ? ' <span class="hasnote">+ note</span>' : ''}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
     + `</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${r && ticks ? tick(date, 'run', LONG[i] + ' run') : ''}</div>`;
   if (l) h += `<div class="row"><a class="main" href="#lift/${date}">${r ? '<b class="day"></b>' : name}<span class="grow"><span class="what lift">${esc(l.title)} ›</span>`
     + (r ? '' : `<span class="sub">${l.mins} min${extra}</span>`) + `</span></a>${ticks ? tick(date, 'lift', LONG[i] + ' lift') : ''}</div>`;
@@ -272,7 +276,7 @@ function weekScreen() {
   const past = DAYS.slice(0, i).map((_, n) => rows(w, n, true)).join(''), rest = DAYS.slice(i + 1).map((_, n) => rows(w, i + 1 + n, true)).join('');
   return `<header class="top"><h1>${LONG[i].slice(0, 3)}, ${show(t)}</h1><button data-do="open" data-date="${t}">${r ? 'Move or edit' : 'Add a run'}</button></header>
     <div class="hero"><div class="huge${r ? '' : ' word'}">${r ? `${num(r.mi)}<small>mi</small>` : l ? 'No run' : 'Rest'}</div>${r ? tick(t, 'run', 'Today’s run') : ''}</div>
-    ${r ? `<p class="lead">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p>` : ''}${dew ? `<p class="advice">${esc(dew)}</p>` : ''}
+    ${r ? `<p class="lead">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p>${noteBox(r)}` : ''}${dew ? `<p class="advice">${esc(dew)}</p>` : ''}
     ${l ? `<div class="row todaylift"><a class="main" href="#lift/${t}"><span class="grow"><span class="what lift">${esc(l.title)} ›</span><span class="sub">${l.ex.length} exercises, ${l.mins} min</span></span></a>${tick(t, 'lift', 'Today’s lift')}</div>` : ''}
     ${conditions()}${f && fuelNote(f, d) ? `<p class="fuel">${fuelNote(f, d)}</p>` : ''}${f && !f.cal ? '<a class="setup" href="#plan" data-do="setup">Set up calorie targets ›</a>' : ''}
     <div class="bars">${bars}</div>
@@ -342,7 +346,7 @@ function drawSheet() {
   const date = sheetDate, i = dayIdx(date), start = monday(date), w = week(start), r = w.runs[DAYS[i]];
   $('#sheetbody').innerHTML = `<header class="top"><h2 id="sheettitle">${LONG[i]}, ${show(date)}</h2><button data-do="close">Done</button></header>`
     + (r ? `<div class="stepper"><button data-do="less" aria-label="Half a mile less"${r.mi <= .5 ? ' disabled' : ''}>−</button><b>${num(r.mi)} mi</b><button data-do="more" aria-label="Half a mile more">+</button></div>
-      <p class="mid">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p><h3>Move to</h3>
+      <p class="mid">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p>${noteBox(r)}<h3>Move to</h3>
       <div class="move">${DAYS.map((d, n) => `<button data-do="move" data-to="${addDays(start, n)}"${n === i ? ' disabled' : ''} aria-label="${LONG[n]}${w.runs[d] ? ', swaps with ' + num(w.runs[d].mi) + ' miles' : ''}">${SHORT[n]}<span>${w.runs[d] ? num(w.runs[d].mi) : '–'}</span></button>`).join('')}</div>
       <p class="mid dim small">Moving to a day that has a run swaps the two.</p><button class="wide red" data-do="remove">Remove this run</button>`
       : `<p class="mid">No run planned.</p><button class="wide" data-do="add">Add a 3 mile run</button>`);

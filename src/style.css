@@ -21,6 +21,7 @@ h3{font-size:18px;font-weight:600}
 .huge.word{font-size:60px;letter-spacing:-.045em;padding:8px 0}
 .lead{font-weight:600;font-size:17px}
 .advice{background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:10px;font-weight:500}
+.hasnote{color:var(--acc);font-weight:600;white-space:nowrap}dialog .advice{margin:0 0 16px}
 .sub{display:block;font-size:14px;color:var(--dim);line-height:1.35}
 .cond{display:flex;align-items:center;gap:12px;color:var(--ink);padding:12px 0;margin-top:8px;min-height:56px}
 .cond b{font-weight:600}.big-score{font-size:26px;font-weight:700;color:var(--acc)}

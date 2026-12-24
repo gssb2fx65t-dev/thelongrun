@@ -4,6 +4,7 @@
 - Edit `src/`, run `python3 build.py`, then `node tests/app.test.js`. Commit `src/` and `index.html` together.
 - Some tests assert mileage and sessions from the December 2026 weeks. Update them when those weeks change.
 - `main` is live on the owner's phone. Work on a branch, and merge only when the owner says so.
+- An instruction for a single run goes in its `note`. It should make sense on its own and stay short; `effort` is only for how hard.
 - Training decisions are made elsewhere. Ask if a request is unclear; don't fill gaps in the plan.
 - Exercise ids are the keys for logged weights. Renaming an exercise keeps its id; a new movement gets a new one.
 - User data lives only in the phone's localStorage (`longrun-1`). Never change its shape without migrating it, and keep the site address the same.
