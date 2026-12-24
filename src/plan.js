@@ -57,7 +57,7 @@ const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
 const hold = sun => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
   wed: run(4),
-  thu: run(8, {strides: 6, note: 'At mile 6, then easy to the finish. Dry roads only.'}),
+  thu: run(8, {strides: 6, note: 'Strides after mile 6, then easy to the finish. Skip them if roads aren’t dry.'}),
   sat: run(12, {long: true}),
   sun: run(4)}});
 const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
