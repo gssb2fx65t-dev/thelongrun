@@ -115,7 +115,8 @@ dialog #toast{position:static;margin-top:12px}
 // THE PLAN. A plan change request edits this file and nothing else.
 //
 // Weeks are keyed by their Monday. Each day can have a run, a lift, or both.
-//   run(miles, {push:[warm,push,cool], strides:n, effort:'...', long:true, note:'...'})
+//   run(miles, {push:[warm,push,cool], strides:n, workout:'...', effort:'...', long:true, note:'...'})
+//   workout names a session that isn't warm, push, cool. Its steps go in the note.
 //   effort is how hard (RPE 6–7). note is any instruction for that one run, in plain words.
 //   lifts: day -> session name from LIFTS. deload:true halves the sets (never below 2).
 // Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
@@ -168,8 +169,13 @@ const LIFTS = {
 };
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
-const hold = sun => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
-  tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}),
+const PUSH = run(6, {push: [2, 2, 2], effort: 'RPE 6–7'});
+const LADDER = run(6, {workout: 'Ladder', effort: 'RPE 6–9',
+  note: '2 easy, then ½ at RPE 6, ½ at 7, ½ at 8 and ¼ at 9 with ¼ mile jogs between, then 1½ easy. If roads are slick, do 2 easy, 2 push at RPE 6–7, 2 easy instead.'});
+const MILE_REPEATS = run(6, {workout: 'Mile repeats', effort: 'RPE 8',
+  note: '1½ easy, 1 hard, 1 easy, 1 hard, 1½ easy. If roads are slick, do 2 easy, 2 push at RPE 6–7, 2 easy instead.'});
+const hold = (sun, tue = PUSH) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
+  tue,
   wed: run(4),
   thu: run(8, {strides: 6, note: 'Strides after mile 6, then easy to the finish. Skip them if roads aren’t dry.'}),
   sat: run(12, {long: true}),
@@ -187,10 +193,9 @@ const PLAN = {
     tue: run(6, {push: [2, 2, 2], effort: 'RPE 6–7'}), wed: run(4, {strides: 6}),
     thu: run(6, {strides: 6}), sat: run(12, {long: true}), sun: run(4)}},
   '2026-12-28': hold('lowerB'),
-  '2027-01-04': hold('lowerB'),
-  '2027-01-11': {label: 'Deload', deload: true, lifts: lifts3('lowerB'), runs: {
-    tue: run(5), wed: run(3), thu: run(4), sat: run(9, {long: true}), sun: run(3)}},
-  '2027-01-18': hold('lowerBbox'),
+  '2027-01-04': hold('lowerB', LADDER),
+  '2027-01-11': hold('lowerB'),
+  '2027-01-18': hold('lowerBbox', MILE_REPEATS),
   '2027-01-25': hold('lowerBfull'),
   '2027-02-01': blank(),
   '2027-02-08': blank(),
@@ -389,6 +394,7 @@ function cleanRun(r) {
   const o = {mi};
   if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
+  if (typeof r.workout === 'string' && r.workout) o.workout = r.workout;
   if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
   if (typeof r.note === 'string' && r.note) { o.note = r.note; o.noteFor = Number(r.noteFor) || mi; }
@@ -468,6 +474,7 @@ function session(date) {
 }
 // What the run is, in words. Push segments follow the distance if it was edited.
 function detail(r) {
+  if (r.workout) return r.workout;
   if (r.push) {
     const [a, b] = r.push, cool = Math.round((r.mi - a - b)*10)/10;
     return cool >= 0 ? `${num(a)} easy, ${num(b)} push${cool ? `, ${num(cool)} easy` : ''}` : `${num(b)} push, shortened run`;

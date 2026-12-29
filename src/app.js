@@ -45,6 +45,7 @@ function cleanRun(r) {
   const o = {mi};
   if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
+  if (typeof r.workout === 'string' && r.workout) o.workout = r.workout;
   if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
   if (typeof r.note === 'string' && r.note) { o.note = r.note; o.noteFor = Number(r.noteFor) || mi; }
@@ -124,6 +125,7 @@ function session(date) {
 }
 // What the run is, in words. Push segments follow the distance if it was edited.
 function detail(r) {
+  if (r.workout) return r.workout;
   if (r.push) {
     const [a, b] = r.push, cool = Math.round((r.mi - a - b)*10)/10;
     return cool >= 0 ? `${num(a)} easy, ${num(b)} push${cool ? `, ${num(cool)} easy` : ''}` : `${num(b)} push, shortened run`;
