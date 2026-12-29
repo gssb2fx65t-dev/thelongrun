@@ -1,14 +1,15 @@
 // THE PLAN. A plan change request edits this file and nothing else.
 //
 // Weeks are keyed by their Monday. Each day can have a run, a lift, or both.
-//   run(miles, {push:[warm,push,cool], strides:n, workout:'...', effort:'...', long:true, note:'...'})
-//   workout names a session that isn't warm, push, cool. Its steps go in the note.
+//   run(miles, {push:[warm,push,cool], strides:n, workout:{...}, effort:'...', long:true, note:'...'})
+//   workout is a session that isn't warm, push, cool: {name, warm, main, between, cool}, in words.
+//   Write main as '4 × ½ mi at RPE 8' or as a comma list. The tests check that it adds up to the miles.
 //   effort is how hard (RPE 6–7). note is any instruction for that one run, in plain words.
 //   lifts: day -> session name from LIFTS. deload:true halves the sets (never below 2).
 // Exercise ids are the keys for logged weights. Same movement, same id, even if renamed.
 
-// A note remembers the distance it was written for, so the app can say so if the run is changed.
-const run = (mi, extra) => ({mi, ...extra, ...(extra && extra.note ? {noteFor: mi} : {})});
+// A note or workout remembers the distance it was written for, so the app can say so if the run is changed.
+const run = (mi, extra) => ({mi, ...extra, ...(extra && (extra.note || extra.workout) ? {noteFor: mi} : {})});
 
 const CORE_GYM = [
   {id: 'pallof', name: 'Pallof press', note: 'Cable', sets: 2, reps: '10–12/side'},
@@ -56,10 +57,11 @@ const LIFTS = {
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
 const PUSH = run(6, {push: [2, 2, 2], effort: 'RPE 6–7'});
-const LADDER = run(6, {workout: 'Ladder', effort: 'RPE 6–9',
-  note: '2 easy, then ½ at RPE 6, ½ at 7, ½ at 8 and ¼ at 9 with ¼ mile jogs between, then 1½ easy. If roads are slick, do 2 easy, 2 push at RPE 6–7, 2 easy instead.'});
-const MILE_REPEATS = run(6, {workout: 'Mile repeats', effort: 'RPE 8',
-  note: '1½ easy, 1 hard, 1 easy, 1 hard, 1½ easy. If roads are slick, do 2 easy, 2 push at RPE 6–7, 2 easy instead.'});
+const SLICK = 'Slick roads: 2 easy, 2 push at RPE 6–7, 2 easy instead.';
+const LADDER = run(6, {effort: 'RPE 6–9', note: SLICK, workout: {name: 'Ladder',
+  warm: '2 mi easy', main: '½ mi at RPE 6, ½ at 7, ½ at 8, ¼ at 9', between: '¼ mi jog between each', cool: '1½ mi easy'}});
+const MILE_REPEATS = run(6, {effort: 'RPE 8', note: SLICK, workout: {name: 'Mile repeats',
+  warm: '1½ mi easy', main: '2 × 1 mi hard', between: '1 mi easy between', cool: '1½ mi easy'}});
 const hold = (sun, tue = PUSH) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue,
   wed: run(4),

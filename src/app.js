@@ -45,10 +45,14 @@ function cleanRun(r) {
   const o = {mi};
   if (Array.isArray(r.push) && r.push.length === 3) o.push = r.push.map(Number);
   if (Number(r.strides) > 0) o.strides = Number(r.strides);
-  if (typeof r.workout === 'string' && r.workout) o.workout = r.workout;
+  if (typeof obj(r.workout).name === 'string') {
+    o.workout = {};
+    for (const k of ['name', 'warm', 'main', 'between', 'cool']) if (typeof r.workout[k] === 'string') o.workout[k] = r.workout[k];
+  }
   if (typeof r.effort === 'string' && r.effort !== RETIRED) o.effort = r.effort;
   if (r.long) o.long = true;
-  if (typeof r.note === 'string' && r.note) { o.note = r.note; o.noteFor = Number(r.noteFor) || mi; }
+  if (typeof r.note === 'string' && r.note) o.note = r.note;
+  if (o.note || o.workout) o.noteFor = Number(r.noteFor) || mi;
   return o;
 }
 // One fixed text form of a week's runs, for telling whether two weeks are the same.
@@ -125,7 +129,7 @@ function session(date) {
 }
 // What the run is, in words. Push segments follow the distance if it was edited.
 function detail(r) {
-  if (r.workout) return r.workout;
+  if (r.workout) return r.workout.name;
   if (r.push) {
     const [a, b] = r.push, cool = Math.round((r.mi - a - b)*10)/10;
     return cool >= 0 ? `${num(a)} easy, ${num(b)} push${cool ? `, ${num(cool)} easy` : ''}` : `${num(b)} push, shortened run`;
@@ -134,7 +138,12 @@ function detail(r) {
 }
 
 // An instruction for one run. Shown in full on the day and in the day sheet; the week list says it's there.
-const noteBox = r => !r.note ? '' : `<p class="advice">${esc(r.note)}${r.mi !== r.noteFor ? `<span class="sub">Written for ${num(r.noteFor)} mi.</span>` : ''}</p>`;
+function noteBox(r) {
+  const w = r.workout, off = r.noteFor && r.mi !== r.noteFor ? `<span class="sub">Written for ${num(r.noteFor)} mi.</span>` : '';
+  const part = (label, text, sub) => text ? `<div><dt>${label}</dt><dd>${text.split(', ').map(t => `<span>${esc(t)}</span>`).join(', ')}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>` : '';
+  return (w ? `<dl class="parts">${part('Warm up', w.warm)}${part('Main', w.main, w.between)}${part('Cool down', w.cool)}</dl>` : '')
+    + (r.note || off ? `<p class="advice">${esc(r.note || '')}${off}</p>` : '');
+}
 
 // ── Editing ──
 let undoState = null, undoTimer = 0;
@@ -251,7 +260,7 @@ function rows(w, i, ticks) {
   const dew = r ? dewAdvice(date, r) : '';
   let h = '';
   if (r || !l) h += `<div class="row${r && l ? ' joined' : ''}"><button class="main" data-do="open" data-date="${date}">${name}<span class="grow"><span class="${r ? 'what' : 'what dim'}">${r ? num(r.mi) + ' mi' : 'Rest'}</span>`
-    + (r ? `<span class="sub">${esc(detail(r))}${extra}${r.note ? ' <span class="hasnote">+ note</span>' : ''}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
+    + (r ? `<span class="sub">${esc(detail(r))}${extra}${r.note || r.workout ? ' <span class="hasnote">+ note</span>' : ''}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
     + `</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${r && ticks ? tick(date, 'run', LONG[i] + ' run') : ''}</div>`;
   if (l) h += `<div class="row"><a class="main" href="#lift/${date}">${r ? '<b class="day"></b>' : name}<span class="grow"><span class="what lift">${esc(l.title)} ›</span>`
     + (r ? '' : `<span class="sub">${l.mins} min${extra}</span>`) + `</span></a>${ticks ? tick(date, 'lift', LONG[i] + ' lift') : ''}</div>`;
