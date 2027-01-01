@@ -243,8 +243,9 @@ function dewAdvice(date, r) {
   const at = d => { const h = hoursOn(d).find(x => x.hour === 6); return h && h.dew; };
   const dew = at(date), mi = dew == null ? r.mi : dewDistance(r.mi, dew);
   if (mi === r.mi) return '';
-  const next = addDays(date, 1), nd = at(next), alt = nd == null || dayIdx(date) === 6 ? 0 : dewDistance(r.mi, nd);
-  return `Dew point ${dew}°: run ${num(mi)} mi instead of ${num(r.mi)}.${dew >= 70 ? ' Above 70° you can’t cool down, so keep it short.' : ''}${alt > mi ? ` ${LONG[dayIdx(next)]} would allow ${num(alt)}.` : ''}`;
+  // The other day to consider: the next one, or Saturday for a Sunday run, if it hasn't passed.
+  const other = addDays(date, dayIdx(date) === 6 ? -1 : 1), od = other < today() ? null : at(other), alt = od == null ? 0 : dewDistance(r.mi, od);
+  return `Dew point ${dew}°: run ${num(mi)} mi instead of ${num(r.mi)}.${dew >= 70 ? ' Above 70° you can’t cool down, so keep it short.' : ''}${alt > mi ? ` ${LONG[dayIdx(other)]} would allow ${num(alt)}.` : ''}`;
 }
 
 // ── Pieces of screens ──
