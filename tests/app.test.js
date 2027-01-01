@@ -86,5 +86,7 @@ async()=>{const p=await open('2027-05-15T06:00:00-04:00',{w:wx('2027-05-15',74,7
  p=await open('2027-04-23T08:00:00-04:00',{w:w('2027-04-23',50,71,71)});is(/would allow/.test(await day(p,'2027-04-25')),false,'saturday no better');
  p=await open('2027-04-25T06:00:00-04:00',{w:w('2027-04-25',71,50)});const t=await p.txt('.advice');has(t,'run 11 mi instead of 15','sunday itself');is(/would allow/.test(t),false,'saturday has passed');
  p=await open('2027-01-08T08:00:00-05:00',{w:w('2027-01-08',50,71,50)});has(await day(p,'2027-01-09'),'Sunday would allow 12.','saturday still checks sunday');}
+,async()=>{const p=await open('2027-03-15T08:00:00-04:00');has(await p.txt('.todaylift'),'Strength, deload › Exercises to come, 27 min','down week lift');has(await day(p,'2027-03-17'),'6 mi Easy','down week wednesday');has(await p.txt('.weekhead'),'of 28 mi','down week total');await p.shot('down');
+ is(await p.evaluate(()=>['2027-03-15','2027-03-18','2027-04-12','2027-04-15','2027-03-22','2027-04-19'].map(d=>session(d).title+' '+session(d).mins)),[...Array(4).fill('Strength, deload 27'),...Array(2).fill('Strength 45')],'deload only in down weeks');is(await p.evaluate(()=>['2027-03-17','2027-04-14'].map(d=>{const r=week(monday(d)).runs.wed;return [r.mi,detail(r),!!r.push]})),[[6,'Easy',false],[6,'Easy',false]],'easy wednesdays');}
 ];
 await Promise.all(T.map((t,i)=>t().catch(e=>{bad++;console.log('FAIL flow',i,e.message.slice(0,500))})));await b.close();console.log(ok+' passed, '+bad+' failed');process.exit(bad?1:0);})();
