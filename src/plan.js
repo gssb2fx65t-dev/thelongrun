@@ -52,7 +52,9 @@ const LIFTS = {
     ...CORE_GYM]},
   lowerB: {title: 'Lower B', mins: 50, ex: LOWER_B},                        // no jumps
   lowerBbox: {title: 'Lower B', mins: 55, ex: [BOX, ...LOWER_B]},           // box jump back
-  lowerBfull: {title: 'Lower B', mins: 57, ex: [BOX, POGO, ...LOWER_B]}     // box jump and pogo
+  lowerBfull: {title: 'Lower B', mins: 57, ex: [BOX, POGO, ...LOWER_B]},    // box jump and pogo
+  strength: {title: 'Strength', mins: 45, ex: []},                          // placeholder, exercises to come
+  strengthLight: {title: 'Strength, light', mins: 45, ex: []}               // placeholder, race week
 };
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
@@ -68,7 +70,12 @@ const hold = (sun, tue = PUSH) => ({label: 'Winter hold', lifts: lifts3(sun), ru
   thu: run(8, {strides: 6, note: 'Strides after mile 6, then easy to the finish. Skip them if roads aren’t dry.'}),
   sat: run(12, {long: true}),
   sun: run(4)}});
-const blank = () => ({label: '', lifts: lifts3('lowerBfull'), runs: {}});
+const HALF_MILES = run(6, {effort: 'RPE 8', note: SLICK, workout: {name: 'Half miles',
+  warm: '2 mi easy', main: '4 × ½ mi at RPE 8', between: '¼ mi jog between each', cool: '1¼ mi easy'}});
+const tempo = mi => run(mi, {note: 'Breakdown to come.', workout: {name: 'Tempo'}});
+// Six days: easy Mon, Tue and Thu, speed Wed, tempo or easy Sat, long Sun. A number on Saturday is an easy run.
+const six = (label, mon, tue, wed, thu, sat, sun) => ({label, lifts: {mon: 'strength', thu: 'strength'}, runs: {
+  mon: run(mon), tue: run(tue), wed, thu: run(thu), sat: typeof sat === 'number' ? run(sat) : sat, sun: run(sun, {long: true})}});
 
 const PLAN = {
   '2026-12-07': {label: 'Conversion', lifts: {mon: 'upperB', ...lifts3('lowerBfull')}, runs: {
@@ -85,11 +92,30 @@ const PLAN = {
   '2027-01-11': hold('lowerB'),
   '2027-01-18': hold('lowerBbox', MILE_REPEATS),
   '2027-01-25': hold('lowerBfull'),
-  '2027-02-01': blank(),
-  '2027-02-08': blank(),
-  '2027-02-15': blank(),
-  '2027-02-22': blank()
+  '2027-02-01': {label: 'Transition, recovery', deload: true, lifts: lifts3('lowerBfull'), runs: {
+    tue: run(5), wed: run(3), thu: run(5), sat: run(9, {long: true}), sun: run(3)}},
+  '2027-02-08': six('Transition', 3, 5, HALF_MILES, 3, 4, 12),
+  '2027-02-15': six('Transition', 3, 5, PUSH, 3, 5, 12),
+  '2027-02-22': six('Base', 3, 5, LADDER, 3, tempo(5), 12),
+  '2027-03-01': six('Base', 3, 5, PUSH, 3, tempo(5), 13),
+  '2027-03-08': six('Base', 3, 6, MILE_REPEATS, 3, tempo(5), 13),
+  '2027-03-15': six('Base, down week', 3, 3, PUSH, 3, 3, 10),
+  '2027-03-22': six('Base', 3, 6, LADDER, 4, tempo(5), 13),
+  '2027-03-29': six('Base', 3, 6, PUSH, 4, tempo(5), 14),
+  '2027-04-05': six('Base', 4, 6, MILE_REPEATS, 4, tempo(5), 14),
+  '2027-04-12': six('Base, down week', 3, 4, PUSH, 3, 3, 11),
+  '2027-04-19': six('Base', 4, 6, LADDER, 4, tempo(5), 15),
+  '2027-04-26': six('Base', 4, 7, PUSH, 4, tempo(5), 15),
+  '2027-05-03': six('Base, taper', 4, 5, MILE_REPEATS, 3, tempo(4), 10),
+  // The race isn't marked long: that turns on advice to shorten it in humid weather.
+  '2027-05-10': {label: 'Base, race week', lifts: {mon: 'strengthLight'}, runs: {
+    mon: run(3), tue: run(4), wed: run(4, {note: 'Easy, with a few short pickups.'}), thu: run(3),
+    sat: run(13.1, {effort: 'Race effort', note: 'Hamilton, MA.', workout: {name: 'Barns & Blooms Half'}})}}
 };
+
+// The season shown on both screens. Week 1 starts on the Monday in start; races are marked under the chart.
+// Keep every week since start in PLAN, so the chart stays whole.
+const GOAL = {name: 'Road to Montréal', start: '2027-01-04', race: '2027-09-19', races: [['2027-05-15', 'half']]};
 
 const LINKS = [
   ['Fuel Week', 'https://claude.ai/artifact/48rjTt4CLUPF2tZ8uPDSJV'],

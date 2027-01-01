@@ -141,7 +141,7 @@ function detail(r) {
 function noteBox(r) {
   const w = r.workout, off = r.noteFor && r.mi !== r.noteFor ? `<span class="sub">Written for ${num(r.noteFor)} mi.</span>` : '';
   const part = (label, text, sub) => text ? `<div><dt>${label}</dt><dd>${text.split(', ').map(t => `<span>${esc(t)}</span>`).join(', ')}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>` : '';
-  return (w ? `<dl class="parts">${part('Warm up', w.warm)}${part('Main', w.main, w.between)}${part('Cool down', w.cool)}</dl>` : '')
+  return (w && w.main ? `<dl class="parts">${part('Warm up', w.warm)}${part('Main', w.main, w.between)}${part('Cool down', w.cool)}</dl>` : '')
     + (r.note || off ? `<p class="advice">${esc(r.note || '')}${off}</p>` : '');
 }
 
@@ -254,20 +254,46 @@ function fuelNote(f, d) {
   const s = [cals(f, d), d === f.load ? 'loading day: carbs, low fat and fiber' : d === f.long ? 'eat more than usual' : ''].filter(Boolean).join(', ');
   return s[0] ? s[0].toUpperCase() + s.slice(1) : '';
 }
-function rows(w, i, ticks) {
+// bars draws the miles as a bar and marks today, for This Week.
+function rows(w, i, ticks, bars) {
   const d = DAYS[i], date = addDays(w.start, i), r = w.runs[d], l = session(date), b = ticks && r ? best(date) : null, f = fuelWeek(w.runs, w.lifts, S.body);
   const name = `<b class="day">${SHORT[i]}</b>`, extra = f && (d === f.load || d === f.long) ? (f.cal ? ', ' + cals(f, d) : d === f.load ? ', loading day' : '') : '';
   const dew = r ? dewAdvice(date, r) : '';
+  const max = Math.max(8, ...DAYS.map(x => w.runs[x] ? w.runs[x].mi : 0)), cls = bars && date === today() ? ' today' : '';
+  const miles = !r ? 'Rest' : bars ? `<i style="width:${Math.round(r.mi/max*130)}px"${isDone(date, 'run') ? ' class="did"' : ''}></i>${num(r.mi)}<span class="vh"> mi</span>` : num(r.mi) + ' mi';
   let h = '';
-  if (r || !l) h += `<div class="row${r && l ? ' joined' : ''}"><button class="main" data-do="open" data-date="${date}">${name}<span class="grow"><span class="${r ? 'what' : 'what dim'}">${r ? num(r.mi) + ' mi' : 'Rest'}</span>`
+  if (r || !l) h += `<div class="row${r && l ? ' joined' : ''}${cls}"><button class="main" data-do="open" data-date="${date}">${name}<span class="grow"><span class="${r ? 'what' : 'what dim'}">${miles}</span>`
     + (r ? `<span class="sub">${esc(detail(r))}${extra}${r.note || r.workout ? ' <span class="hasnote">+ note</span>' : ''}</span>` : '') + (dew ? `<span class="sub warn">${esc(dew)}</span>` : '')
     + `</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${r && ticks ? tick(date, 'run', LONG[i] + ' run') : ''}</div>`;
-  if (l) h += `<div class="row"><a class="main" href="#lift/${date}">${r ? '<b class="day"></b>' : name}<span class="grow"><span class="what lift">${esc(l.title)} ›</span>`
-    + (r ? '' : `<span class="sub">${l.mins} min${extra}</span>`) + `</span></a>${ticks ? tick(date, 'lift', LONG[i] + ' lift') : ''}</div>`;
+  if (l) h += `<div class="row${cls}"><a class="main" href="#lift/${date}">${r ? '<b class="day"></b>' : name}<span class="grow"><span class="what lift">${esc(l.title)} ›</span>`
+    + (r && !bars ? '' : `<span class="sub">${l.mins} min${r ? '' : extra}</span>`) + `</span></a>${ticks ? tick(date, 'lift', LONG[i] + ' lift') : ''}</div>`;
   return h;
 }
 const notice = w => (w.changed ? `<div class="notice"><p><b>The plan changed for this week.</b> You’re seeing your own edits.</p><div><button data-do="keep" data-week="${w.start}">Keep mine</button><button data-do="reset" data-week="${w.start}">Use new plan</button></div></div>`
   : w.edited ? `<div class="notice slim"><p>You’ve changed this week.</p><button data-do="reset" data-week="${w.start}">Back to plan</button></div>` : '');
+
+const exCount = l => l.ex.length ? `${l.ex.length} exercises` : 'Exercises to come';
+
+// ── The season: weeks from GOAL.start to the race ──
+const daysTo = (date, from) => Math.round((Date.parse(date) - Date.parse(from))/864e5);
+const SEASON = daysTo(monday(GOAL.race), GOAL.start)/7 + 1;
+const seasonWeek = () => daysTo(monday(today()), GOAL.start)/7 + 1;
+const startsOn = () => 'Starts ' + (daysTo(GOAL.start, today()) < 7 ? LONG[dayIdx(GOAL.start)] : show(GOAL.start));
+// Whole weeks until the race, then days for the last two weeks. Nothing once it has passed.
+function countdown(from) {
+  const d = daysTo(GOAL.race, from);
+  return d < 0 ? '' : d === 0 ? 'Race day' : d < 14 ? `${d} day${d === 1 ? '' : 's'} to go` : `${Math.floor(d/7)} weeks to go`;
+}
+// One bar per week for the whole season. Past weeks stay; weeks without runs yet are a dash.
+function seasonChart() {
+  const n = seasonWeek(), w = week(monday(today())), mi = total(w), all = Array.from({length: SEASON}, (_, i) => total(week(addDays(GOAL.start, i*7))));
+  const top = Math.max(...all, 1), at = i => (i + .5)/SEASON*100;
+  const words = n < 1 ? [startsOn()] : n <= SEASON ? [`Week ${n} of ${SEASON}`, [w.label, mi ? num(mi) + ' miles' : ''].filter(Boolean).join(', ')] : [];
+  return `<div class="season"><h2>${esc(GOAL.name)}</h2><p class="dim">${[...words, countdown(today())].filter(Boolean).map(x => `<span>${esc(x)}.</span>`).join(' ')}</p>
+    <div class="weeks" role="img" aria-label="Planned miles for each week of the season">${all.map((m, i) => { const race = i === SEASON - 1;
+      return `<i class="${i + 1 < n ? 'did' : i + 1 === n ? 'now' : race ? 'race' : m ? '' : 'tbd'}" style="height:${race ? 96 : m ? Math.round(m/top*86) : 4}px"></i>`; }).join('')}</div>
+    <div class="marks"><span>${show(GOAL.start)}</span>${GOAL.races.map(([d, name]) => `<span style="left:${at(daysTo(monday(d), GOAL.start)/7)}%">${show(d)} ${esc(name)}</span>`).join('')}<span>${show(GOAL.race)}</span></div></div>`;
+}
 
 // ── This Week ──
 function conditions() {
@@ -281,18 +307,15 @@ function conditions() {
 }
 function weekScreen() {
   const t = today(), i = dayIdx(t), w = week(monday(t)), d = DAYS[i], r = w.runs[d], l = session(t), f = fuelWeek(w.runs, w.lifts, S.body);
-  const max = Math.max(8, ...DAYS.map(x => w.runs[x] ? w.runs[x].mi : 0)), dew = r ? dewAdvice(t, r) : '';
-  const bars = DAYS.map((x, n) => { const m = w.runs[x] ? w.runs[x].mi : 0, dt = addDays(w.start, n);
-    return `<button class="bar${n === i ? ' now' : ''}${isDone(dt, 'run') ? ' did' : ''}" data-do="open" data-date="${dt}" aria-label="${LONG[n]}, ${m ? num(m) + ' miles' : 'no run'}${w.lifts[x] ? ', lift day' : ''}"><span>${m ? num(m) : '–'}</span><i style="height:${m ? Math.round(m/max*76) : 3}px"></i><span>${SHORT[n][0]}</span><em${w.lifts[x] ? ' class="on"' : ''}></em></button>`; }).join('');
-  const past = DAYS.slice(0, i).map((_, n) => rows(w, n, true)).join(''), rest = DAYS.slice(i + 1).map((_, n) => rows(w, i + 1 + n, true)).join('');
-  return `<header class="top"><h1>${LONG[i].slice(0, 3)}, ${show(t)}</h1><button data-do="open" data-date="${t}">${r ? 'Move or edit' : 'Add a run'}</button></header>
-    <div class="hero"><div class="huge${r ? '' : ' word'}">${r ? `${num(r.mi)}<small>mi</small>` : l ? 'No run' : 'Rest'}</div>${r ? tick(t, 'run', 'Today’s run') : ''}</div>
+  const dew = r ? dewAdvice(t, r) : '', n = seasonWeek();
+  return `<a class="road" href="#plan"><span><b>${esc(GOAL.name)}</b><span class="dim">${n < 1 ? startsOn() : countdown(t)}</span></span><i style="--w:${Math.min(1, Math.max(0, n/SEASON))*100}%"></i></a>
+    <header class="top"><h1>${LONG[i].slice(0, 3)}, ${show(t)}</h1><button data-do="open" data-date="${t}">${r ? 'Move or edit' : 'Add a run'}</button></header>
+    <div class="hero"><div class="huge${r ? '' : ' word'}">${r ? `${num(r.mi)}<small>mi</small>` : l ? 'No run' : 'Rest'}</div></div>
     ${r ? `<p class="lead">${esc(detail(r))}${r.effort ? '. ' + esc(r.effort) : ''}</p>${noteBox(r)}` : ''}${dew ? `<p class="advice">${esc(dew)}</p>` : ''}
-    ${l ? `<div class="row todaylift"><a class="main" href="#lift/${t}"><span class="grow"><span class="what lift">${esc(l.title)} ›</span><span class="sub">${l.ex.length} exercises, ${l.mins} min</span></span></a>${tick(t, 'lift', 'Today’s lift')}</div>` : ''}
+    ${l ? `<div class="row todaylift"><a class="main" href="#lift/${t}"><span class="grow"><span class="what lift">${esc(l.title)} ›</span><span class="sub">${exCount(l)}, ${l.mins} min</span></span></a></div>` : ''}
     ${conditions()}${f && fuelNote(f, d) ? `<p class="fuel">${fuelNote(f, d)}</p>` : ''}${f && !f.cal ? '<a class="setup" href="#plan" data-do="setup">Set up calorie targets ›</a>' : ''}
-    <div class="bars">${bars}</div>
-    <div class="legend"><span>${num(doneMiles(w))} of ${num(total(w))} mi done</span><span><em></em> lift day</span></div>
-    ${notice(w)}<section>${rest}</section>${past ? `<h2>Earlier this week</h2><section>${past}</section>` : ''}`;
+    <div class="weekhead"><h2>This week</h2><span class="dim">${num(doneMiles(w))} of ${num(total(w))} mi</span></div>
+    ${notice(w)}<section>${DAYS.map((_, k) => rows(w, k, true, true)).join('')}</section>`;
 }
 
 // ── Plan ──
@@ -301,13 +324,15 @@ function planScreen() {
   const now = monday(today()), starts = Object.keys(PLAN).filter(s => s >= addDays(now, -14)).sort();
   if (!starts.includes(now)) starts.push(now);
   starts.sort();
+  const lifts = n => `${n} lift${n === 1 ? '' : 's'}`;
   const item = s => {
-    const w = week(s), mi = total(w), n = DAYS.filter(d => w.lifts[d]).length, long = Math.max(0, ...DAYS.map(d => w.runs[d] ? w.runs[d].mi : 0)), on = openWeek === s;
-    const tag = [s === now ? 'This week' : '', w.label, mi && n ? n + ' lifts' : '', w.changed ? 'plan changed' : w.edited ? 'edited' : ''].filter(Boolean).join(', ');
-    return `<div class="wk"><button class="main" data-do="week" data-week="${s}" aria-expanded="${on}"><span class="grow"><span class="what">${show(s)}</span><span class="sub${w.changed ? ' warn' : ''}">${esc(tag || (mi ? '' : 'Runs not planned yet'))}</span></span><span class="miles">${mi ? `<b>${num(mi)} mi</b><span class="sub">long run ${num(long)}</span>` : `<span class="sub">${n ? n + ' lifts' : 'Nothing planned'}</span>`}</span></button>${on ? `<div class="days">${notice(w)}${DAYS.map((_, i) => rows(w, i, s < now)).join('')}</div>` : ''}</div>`;
+    const w = week(s), mi = total(w), n = DAYS.filter(d => w.lifts[d]).length, long = Math.max(0, ...DAYS.map(d => w.runs[d] ? w.runs[d].mi : 0)), race = DAYS.some(d => w.runs[d] && w.runs[d].mi === long && !w.runs[d].long && w.runs[d].workout), on = openWeek === s;
+    const tag = [s === now ? 'This week' : '', w.label, mi && n ? lifts(n) : '', w.changed ? 'plan changed' : w.edited ? 'edited' : ''].filter(Boolean).join(', ');
+    return `<div class="wk"><button class="main" data-do="week" data-week="${s}" aria-expanded="${on}"><span class="grow"><span class="what">${show(s)}</span><span class="sub${w.changed ? ' warn' : ''}">${esc(tag || (mi ? '' : 'Runs not planned yet'))}</span></span><span class="miles">${mi ? `<b>${num(mi)} mi</b><span class="sub">${race ? 'longest' : 'long run'} ${num(long)}</span>` : `<span class="sub">${n ? lifts(n) : 'Nothing planned'}</span>`}</span></button>${on ? `<div class="days">${notice(w)}${DAYS.map((_, i) => rows(w, i, s < now)).join('')}</div>` : ''}</div>`;
   };
   const past = starts.filter(s => s < now), rest = starts.filter(s => s >= now);
   return `<header class="top"><h1>Plan</h1>${past.length ? `<button data-do="past" aria-expanded="${showPast}">${showPast ? 'Hide' : 'Show'} last two weeks</button>` : ''}</header>
+    ${seasonChart()}
     ${showPast ? past.map(item).join('') + '<div class="divide"></div>' : ''}${rest.map(item).join('')}
     <h2>Links</h2>${LINKS.map(([n, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${n}<span class="dim">›</span></a>`).join('')}
     <h2 id="body">Calorie targets</h2><p class="dim">These stay on this phone. Fill in all four to see daily calories.</p>
@@ -321,7 +346,7 @@ function planScreen() {
 function liftScreen(date) {
   const l = isDate(date) && session(date);
   if (!l) return '<header class="top"><a href="#week">‹ This Week</a></header><h1>No lift on this day</h1>';
-  return `<header class="top"><a href="#week" data-do="back">‹ Back</a></header><h1>${esc(l.title)}</h1><p class="dim">${LONG[dayIdx(date)]}, ${show(date)}. ${l.ex.length} exercises, about ${l.mins} min</p>
+  return `<header class="top"><a href="#week" data-do="back">‹ Back</a></header><h1>${esc(l.title)}</h1><p class="dim">${LONG[dayIdx(date)]}, ${show(date)}. ${exCount(l)}, about ${l.mins} min</p>
     ${l.ex.map(e => {
       const last = e.bw ? null : lastTime(e.id, date), mine = entry(e.id, date);
       return `<div class="ex" data-ex="${e.id}" data-sets="${e.sets}"><div class="exhead"><h3>${esc(e.name)}</h3><b>${e.sets} × ${esc(e.reps)}</b></div>${e.note ? `<p class="sub">${esc(e.note)}</p>` : ''}`

@@ -29,13 +29,15 @@ h3{font-size:18px;font-weight:600}
 .cond b{font-weight:600}.big-score{font-size:26px;font-weight:700;color:var(--acc)}
 .setup{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.body{margin-top:12px}#bodynote{min-height:20px;margin-top:6px}
 .fuel{color:var(--dim);font-size:15px}
-.bars{display:flex;gap:8px;align-items:flex-end;margin-top:22px}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--ink);font-size:14px;font-weight:600;min-height:126px}
-.bar i{display:block;width:100%;background:var(--bar);border-radius:5px;margin:4px 0 6px}
-.bar.did i{background:var(--did)}.bar.now i{background:var(--acc)}.bar.now{color:var(--acc)}
-.bar em,.legend em{display:inline-block;width:7px;height:7px;border-radius:50%;margin-top:5px}
-.bar em.on,.legend em{background:var(--lift)}
-.legend{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin:8px 0 14px}.legend em{margin:0 4px 1px 0}
+.road{display:block;color:var(--ink);padding:4px 0 10px;font-size:15px}.road>span{display:flex;justify-content:space-between}
+.road i{display:block;height:6px;border-radius:3px;margin-top:7px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--w) 100% no-repeat var(--bar)}
+.weekhead{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--ink);margin-top:20px;padding:10px 0 8px}.weekhead h2{margin:0;font-size:19px}
+.what i{display:inline-block;height:14px;border-radius:3px;background:var(--bar);margin-right:8px}.what i.did{background:var(--did)}.today .what i{background:var(--acc)}.today .day{color:var(--acc)}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.season{padding:4px 0 18px}.season h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.025em}.season p{font-size:15px}.season p span{white-space:nowrap}
+.weeks{display:flex;align-items:flex-end;gap:2px;height:96px;margin-top:12px}.weeks i{flex:1;background:var(--bar);border-radius:2px}
+.weeks .did{background:var(--did)}.weeks .now{background:var(--acc)}.weeks .race{background:var(--ink)}.weeks .tbd{background:var(--line)}
+.marks{position:relative;display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:5px}.marks [style]{position:absolute;transform:translateX(-50%)}
 .row,.wk{border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:14px}
 .row.joined+.row{border-top:0}
