@@ -59,10 +59,9 @@ const LIFTS = {
 
 const lifts3 = sun => ({tue: 'lowerA', fri: 'upperA', sun});
 const PUSH = run(6, {push: [2, 2, 2], effort: 'RPE 6–7'});
-const SLICK = 'Slick roads: 2 easy, 2 push at RPE 6–7, 2 easy instead.';
-const LADDER = run(6, {effort: 'RPE 6–9', note: SLICK, workout: {name: 'Ladder',
+const LADDER = run(6, {effort: 'RPE 6–9', workout: {name: 'Ladder',
   warm: '2 mi easy', main: '½ mi at RPE 6, ½ at 7, ½ at 8, ¼ at 9', between: '¼ mi jog between each', cool: '1½ mi easy'}});
-const MILE_REPEATS = run(6, {effort: 'RPE 8', note: SLICK, workout: {name: 'Mile repeats',
+const MILE_REPEATS = run(6, {effort: 'RPE 8', workout: {name: 'Mile repeats',
   warm: '1½ mi easy', main: '2 × 1 mi hard', between: '1 mi easy between', cool: '1½ mi easy'}});
 const hold = (sun, tue = PUSH) => ({label: 'Winter hold', lifts: lifts3(sun), runs: {
   tue,
@@ -70,7 +69,7 @@ const hold = (sun, tue = PUSH) => ({label: 'Winter hold', lifts: lifts3(sun), ru
   thu: run(8, {strides: 6, note: 'Strides after mile 6, then easy to the finish. Skip them if roads aren’t dry.'}),
   sat: run(12, {long: true}),
   sun: run(4)}});
-const HALF_MILES = run(6, {effort: 'RPE 8', note: SLICK, workout: {name: 'Half miles',
+const HALF_MILES = run(6, {effort: 'RPE 8', workout: {name: 'Half miles',
   warm: '2 mi easy', main: '4 × ½ mi at RPE 8', between: '¼ mi jog between each', cool: '1¼ mi easy'}});
 const tempo = mi => run(mi, {note: 'Breakdown to come.', workout: {name: 'Tempo'}});
 // Six days: easy Mon, Tue and Thu, speed Wed, tempo or easy Sat, long Sun. A number on Saturday is an easy run.

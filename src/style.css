@@ -71,7 +71,9 @@ h3{font-size:18px;font-weight:600}
 .places button{flex:1;min-height:42px;border-radius:7px;color:var(--ink);font-size:15px;font-weight:500}
 .places button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
 .nowwx{display:flex;align-items:center;gap:18px;margin:18px 0 12px}.nowwx .huge{font-size:76px}.nowwx p{font-size:15px}
-.hours{display:flex;gap:3px;align-items:flex-end;padding:2px 0 14px}
+/* A bar is 7px per point, so 10 sits 70px above the bars' foot, which is 33px up. */
+.hours{display:flex;gap:3px;align-items:flex-end;padding:0 24px 14px 0;min-height:114px;position:relative}
+.hours::before{content:'';position:absolute;left:0;right:22px;bottom:103px;border-top:1.5px dashed var(--ring)}.hours::after{content:'10';position:absolute;right:0;bottom:94px;font-size:13px;line-height:18px;font-weight:600;color:var(--dim)}
 .hours div{flex:1;text-align:center}.hours i{display:block;background:var(--did);border-radius:3px}.hours i.low{background:var(--lift)}
 .hours span{display:block;height:16px;font-size:12px;color:var(--dim);margin-top:3px}.hours .gone{opacity:.3}
 .places~.wk .day{width:48px}

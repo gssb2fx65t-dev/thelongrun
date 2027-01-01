@@ -372,7 +372,7 @@ function weatherScreen() {
     <p class="lead">Running comfort: ${n.score.toFixed(1)} out of 10</p>${n.warn ? `<p class="advice">${esc(n.warn)}</p>` : ''}<p class="dim">Updated ${age()}</p>
     <h2>Next 7 days</h2>${days.map(d => { const b = best(d), on = openDay ? openDay === d : d === today(), ts = hoursOn(d).map(h => h.temp);
       return `<div class="wk"><button class="main" data-do="wxday" data-date="${d}" aria-expanded="${on}"><b class="day">${d === today() ? 'Today' : SHORT[dayIdx(d)]}</b><span class="grow"><span class="what">${b ? b.name[0].toUpperCase() + b.name.slice(1) + `, ${b.temp}°` : 'No daytime hours left'}</span><span class="sub">${b ? `${b.sky}, ` : ''}low ${Math.min(...ts)}°, high ${Math.max(...ts)}°</span>${b && b.warn ? `<span class="sub warn">${esc(b.warn)}</span>` : ''}</span>${b ? `<span class="score${b.score < 5.5 ? ' warn' : ''}">${b.score.toFixed(1)}</span>` : ''}</button>${on ? chart(d) : ''}</div>`; }).join('')}
-    <p class="dim small">The time shown is each day’s best running window. Taller bars are more comfortable hours.</p>`;
+    <p class="dim small">The time shown is each day’s best running window. Each bar is an hour’s comfort score, and the dashed line is a perfect 10. Rust bars are below 5.5.</p>`;
 }
 
 // ── Day sheet: move or edit ──
